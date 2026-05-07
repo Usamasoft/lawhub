@@ -126,7 +126,7 @@ export default function RightsPage({
           />
           <LegalWarning />
           <header className="border-b border-border pb-8">
-            <h1 className="font-heading text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+            <h1 className="font-heading text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl lg:text-[2.75rem]">
               {r.heroTitle || r.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink/75">

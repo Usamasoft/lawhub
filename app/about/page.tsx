@@ -4,6 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { LegalWarning } from "@/components/article/LegalWarning";
+import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About the platform",
@@ -24,14 +25,14 @@ export default function AboutPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+      <Container narrow className="py-12 md:py-16 lg:py-20">
         <Breadcrumbs
           items={[{ href: "/", label: "Home" }, { label: "About" }]}
         />
-        <h1 className="font-heading text-4xl font-bold text-ink">
+        <h1 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-5xl">
           About this platform
         </h1>
-        <p className="mt-4 text-lg text-ink/75">
+        <p className="mt-4 text-base text-ink/75 md:text-lg">
           We build navigation-friendly legal orientation for readers who need
           clarity—not a substitute for counsel.
         </p>
@@ -61,7 +62,7 @@ export default function AboutPage() {
             for operational inquiries only—not for case-specific guidance.
           </p>
         </div>
-      </div>
+      </Container>
     </>
   );
 }

@@ -17,6 +17,7 @@ import { JsonLdScript, articleJsonLd } from "@/lib/seo/json-ld";
 import { HeroArt } from "@/components/home/HeroArt";
 import { PremiumCountryCard } from "@/components/home/PremiumCountryCard";
 import { HOME_COUNTRY_TILES, mergeCountryTiles } from "@/lib/home-country-grid";
+import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
@@ -93,15 +94,15 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-white via-surface to-surface">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(30,58,138,0.12),transparent)]" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 md:py-20 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="max-w-xl animate-fadeUp">
+        <Container className="relative grid gap-10 py-14 md:gap-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-14 xl:gap-16 xl:py-20">
+          <div className="max-w-xl animate-fadeUp lg:max-w-none">
             <p className="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
               Trusted orientation — not tailored legal advice
             </p>
-            <h1 className="font-heading mt-6 text-balance text-4xl font-bold leading-[1.1] tracking-tight text-ink md:text-5xl lg:text-[3.25rem]">
+            <h1 className="font-heading mt-6 text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-5xl xl:max-w-xl xl:text-[2.75rem] xl:leading-[1.08]">
               Understand laws &amp; rights, simplified
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink/75 md:text-xl">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink/75 md:text-lg">
               Country-wise legal guides, rights explanations, and step-by-step
               legal processes—structured for clarity and speed.
             </p>
@@ -123,18 +124,20 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <HeroArt />
-        </div>
+          <div className="flex min-w-0 justify-center lg:justify-end">
+            <HeroArt />
+          </div>
+        </Container>
       </section>
 
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-16 md:py-20">
+      <Container className="space-y-16 py-16 md:space-y-20 md:py-20 lg:space-y-24 lg:py-24">
         <section id="country-grid" className="scroll-mt-32">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
+              <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-[2.25rem]">
                 Country legal hubs
               </h2>
-              <p className="mt-2 max-w-2xl text-ink/70">
+              <p className="mt-2 max-w-2xl text-base text-ink/70 md:text-lg">
                 Start with a jurisdiction overview: systems, rights themes,
                 policing, courts, and emergencies—then drill into topics.
               </p>
@@ -146,7 +149,7 @@ export default function HomePage() {
               View USA hub →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 items-stretch sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8 xl:gap-8">
             {countryTiles.map((t) => (
               <PremiumCountryCard
                 key={t.slug}
@@ -163,24 +166,24 @@ export default function HomePage() {
         <AdSlot />
 
         <section id="rights" className="scroll-mt-32">
-          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
+          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-[2.25rem]">
             Rights explainers
           </h2>
-          <p className="mt-2 max-w-2xl text-ink/70">
+          <p className="mt-2 max-w-2xl text-base text-ink/70 md:text-lg">
             Plain-language guides with practical steps and common mistakes to
             avoid.
           </p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-6 xl:gap-8">
             {rightsCards.map((r) => (
               <Link
                 key={r.slug}
                 href={`/rights/${r.slug}`}
-                className="group flex flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover"
               >
                 <h3 className="font-heading text-lg font-semibold text-primary group-hover:underline">
                   {r.title.replace(/\s*\|.*$/, "")}
                 </h3>
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">
+                <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/70">
                   {r.description}
                 </p>
               </Link>
@@ -189,19 +192,21 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
+          <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-[2.25rem]">
             Popular guides
           </h2>
-          <p className="mt-2 text-ink/70">High-impact topics visitors read first.</p>
-          <div className="mt-8 flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4">
+          <p className="mt-2 text-base text-ink/70 md:text-lg">
+            High-impact topics visitors read first.
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:grid-cols-4 lg:gap-6 xl:gap-8">
             {POPULAR_GUIDES.map((g) => (
               <Link
                 key={g.href}
                 href={g.href}
-                className="min-w-[260px] shrink-0 rounded-2xl border border-border bg-white p-5 shadow-card transition hover:border-primary/20 md:min-w-0"
+                className="flex h-full flex-col rounded-2xl border border-border bg-white p-5 shadow-card transition hover:border-primary/20 hover:shadow-card-hover"
               >
                 <p className="font-heading font-semibold text-ink">{g.title}</p>
-                <p className="mt-2 text-sm text-ink/65">{g.hint}</p>
+                <p className="mt-2 flex-1 text-sm text-ink/65">{g.hint}</p>
                 <span className="mt-4 inline-block text-sm font-semibold text-primary">
                   Read guide →
                 </span>
@@ -210,11 +215,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-border bg-white px-6 py-12 shadow-card md:px-12 md:py-14">
-          <h2 className="font-heading text-center text-3xl font-bold text-ink md:text-4xl">
+        <section className="rounded-3xl border border-border bg-white px-5 py-10 shadow-card sm:px-8 md:px-10 md:py-12 lg:px-12 lg:py-14">
+          <h2 className="font-heading text-center text-3xl font-bold text-ink md:text-4xl lg:text-[2.25rem]">
             Why trust this platform
           </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10 lg:mt-12">
             {[
               {
                 title: "Simplified explanations",
@@ -246,7 +251,7 @@ export default function HomePage() {
 
         <section>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl">
+            <h2 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-[2.25rem]">
               Latest from the blog
             </h2>
             <Link
@@ -256,12 +261,12 @@ export default function HomePage() {
               View all →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8">
             {posts.map((p) => (
               <Link
                 key={p.slug}
                 href={`/blog/${p.slug}`}
-                className="flex flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover"
+                className="flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-card-hover"
               >
                 <time className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {p.datePublished}
@@ -280,8 +285,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-border bg-white p-6 shadow-card md:p-10">
-          <h2 className="font-heading text-2xl font-bold text-primary md:text-3xl">
+        <section className="rounded-3xl border border-border bg-white p-6 shadow-card sm:p-8 md:p-10 lg:p-12">
+          <h2 className="font-heading text-2xl font-bold text-primary md:text-3xl lg:text-[2rem]">
             Introduction — scope & limitations
           </h2>
           <div className="mt-6">
@@ -290,15 +295,15 @@ export default function HomePage() {
         </section>
 
         <section>
-          <h2 className="font-heading text-2xl font-bold text-ink">
+          <h2 className="font-heading text-2xl font-bold text-ink md:text-3xl">
             Legal processes
           </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
             {processes.slice(0, 4).map((p) => (
               <Link
                 key={p.slug}
                 href={`/process/${p.slug}`}
-                className="rounded-2xl border border-border bg-white p-5 text-sm font-medium text-ink shadow-card transition hover:border-primary/25 hover:text-primary"
+                className="flex h-full min-h-[4.5rem] items-center rounded-2xl border border-border bg-white p-5 text-sm font-medium text-ink shadow-card transition hover:border-primary/25 hover:text-primary"
               >
                 {p.title.replace(/\s*\|.*$/, "")}
               </Link>
@@ -307,7 +312,7 @@ export default function HomePage() {
         </section>
 
         <AdSlot />
-      </div>
+      </Container>
     </>
   );
 }

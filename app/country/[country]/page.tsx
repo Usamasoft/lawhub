@@ -122,7 +122,7 @@ export default function CountryPage({
             <p className="text-xs font-bold uppercase tracking-wider text-accent">
               {c.displayName}
             </p>
-            <h1 className="font-heading mt-3 text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+            <h1 className="font-heading mt-3 text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl lg:text-[2.75rem]">
               {c.heroTitle || c.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink/75">

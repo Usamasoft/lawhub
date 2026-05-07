@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -23,13 +24,15 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+      <Container narrow className="py-12 md:py-16 lg:py-20">
         <Breadcrumbs
           items={[{ href: "/", label: "Home" }, { label: "Privacy" }]}
         />
         <div className="prose prose-slate prose-lg mt-6 max-w-none prose-headings:font-heading prose-h2:text-primary">
-          <h1 className="text-4xl font-bold text-ink">Privacy policy</h1>
-          <p className="mt-4 text-lg text-ink/80">
+          <h1 className="font-heading text-3xl font-bold text-ink md:text-4xl lg:text-5xl">
+            Privacy policy
+          </h1>
+          <p className="mt-4 text-base text-ink/80 md:text-lg">
           This site is designed as a static informational hub. It may use
           third-party scripts you enable (such as advertising providers) subject
           to their own policies. We describe common patterns below, but you
@@ -54,7 +57,7 @@ export default function PrivacyPage() {
           collect children’s data as part of its core static content.
           </p>
         </div>
-      </div>
+      </Container>
     </>
   );
 }

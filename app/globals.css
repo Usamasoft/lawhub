@@ -13,6 +13,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -22,7 +23,8 @@ html {
 }
 
 body {
-  @apply bg-surface text-ink antialiased text-base leading-relaxed;
+  @apply bg-surface text-ink antialiased text-base leading-relaxed md:text-lg;
+  overflow-x: clip;
 }
 
 ::selection {

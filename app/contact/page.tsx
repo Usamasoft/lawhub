@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
@@ -22,14 +23,14 @@ export default function ContactPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+      <Container narrow className="py-12 md:py-16 lg:py-20">
         <Breadcrumbs
           items={[{ href: "/", label: "Home" }, { label: "Contact" }]}
         />
-        <h1 className="font-heading mt-6 text-4xl font-bold text-ink">
+        <h1 className="font-heading mt-6 text-3xl font-bold text-ink md:text-4xl lg:text-5xl">
           Contact
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink/75">
+        <p className="mt-5 text-base leading-relaxed text-ink/75 md:text-lg">
           Replace this section with your public inquiry email or form. Do not
           use informal contact paths for urgent legal emergencies.
         </p>
@@ -42,7 +43,7 @@ export default function ContactPage() {
             hello@your-domain.com
           </a>
         </div>
-      </div>
+      </Container>
     </>
   );
 }

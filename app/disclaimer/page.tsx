@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { DISCLAIMER_SHORT } from "@/components/Disclaimer";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Disclaimer",
@@ -23,40 +24,40 @@ export default function DisclaimerPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+      <Container narrow className="py-12 md:py-16 lg:py-20">
         <Breadcrumbs
           items={[{ href: "/", label: "Home" }, { label: "Disclaimer" }]}
         />
-        <h1 className="font-heading mt-6 text-4xl font-bold text-ink">
+        <h1 className="font-heading mt-6 text-3xl font-bold text-ink md:text-4xl lg:text-5xl">
           Disclaimer
         </h1>
-        <p className="mt-6 text-lg leading-relaxed text-ink/80">
+        <p className="mt-6 text-base leading-relaxed text-ink/80 md:text-lg">
           {DISCLAIMER_SHORT}
         </p>
-        <h2 className="font-heading mt-10 text-2xl font-semibold text-primary">
+        <h2 className="font-heading mt-10 text-xl font-semibold text-primary md:text-2xl">
           No attorney–client relationship
         </h2>
-        <p className="mt-3 leading-relaxed text-ink/80">
+        <p className="mt-3 text-base leading-relaxed text-ink/80 md:text-lg">
           Reading this website does not create an attorney–client relationship.
           No confidential relationship exists unless and until you engage a
           qualified lawyer under their local professional rules.
         </p>
-        <h2 className="font-heading mt-10 text-2xl font-semibold text-primary">
+        <h2 className="font-heading mt-10 text-xl font-semibold text-primary md:text-2xl">
           Accuracy and updates
         </h2>
-        <p className="mt-3 leading-relaxed text-ink/80">
+        <p className="mt-3 text-base leading-relaxed text-ink/80 md:text-lg">
           Laws differ by jurisdiction and change over time. Pages may omit
           exceptions and localized rules. Verify with official sources or
           counsel before acting.
         </p>
-        <h2 className="font-heading mt-10 text-2xl font-semibold text-primary">
+        <h2 className="font-heading mt-10 text-xl font-semibold text-primary md:text-2xl">
           Third-party links
         </h2>
-        <p className="mt-3 leading-relaxed text-ink/80">
+        <p className="mt-3 text-base leading-relaxed text-ink/80 md:text-lg">
           Links to official websites are provided for convenience. We do not
           control third-party content.
         </p>
-      </div>
+      </Container>
     </>
   );
 }

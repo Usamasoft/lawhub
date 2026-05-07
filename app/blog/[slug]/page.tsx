@@ -73,10 +73,10 @@ export default function BlogPostPage({
             <time className="text-xs font-bold uppercase tracking-wide text-slate-500">
               {post.datePublished}
             </time>
-            <h1 className="font-heading mt-3 text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+            <h1 className="font-heading mt-3 text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl lg:text-[2.75rem]">
               {post.heroTitle || post.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+            <p className="mt-5 text-base leading-relaxed text-ink/75 md:text-lg">
               {post.excerpt}
             </p>
             <p className="mt-4 text-sm font-medium text-slate-500">

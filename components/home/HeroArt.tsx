@@ -2,7 +2,7 @@
 export function HeroArt() {
   return (
     <div
-      className="relative mx-auto w-full max-w-md select-none lg:max-w-lg"
+      className="relative mx-auto w-full max-w-md select-none lg:max-w-lg xl:max-w-xl"
       aria-hidden
     >
       <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/10 via-accent/10 to-transparent blur-2xl" />

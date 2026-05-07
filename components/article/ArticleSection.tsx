@@ -11,11 +11,11 @@ export function ArticleSection({
 }) {
   const id = idProp ?? slugifyHeading(title);
   return (
-    <section id={id} className="mb-12 scroll-mt-32">
-      <h2 className="font-heading border-b border-border pb-3 text-xl font-semibold text-primary sm:text-2xl">
+    <section id={id} className="mb-10 scroll-mt-32 md:mb-12">
+      <h2 className="font-heading border-b border-border pb-3 text-xl font-semibold text-primary sm:text-2xl md:text-[1.65rem] md:leading-snug">
         {title}
       </h2>
-      <div className="mt-4 text-[1.05rem] leading-[1.7] text-ink/85 whitespace-pre-wrap sm:text-[1.0625rem]">
+      <div className="mt-4 text-base leading-[1.7] text-ink/85 whitespace-pre-wrap md:text-lg md:leading-[1.75]">
         {children}
       </div>
     </section>

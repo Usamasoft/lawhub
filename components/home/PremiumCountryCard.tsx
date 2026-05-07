@@ -18,7 +18,7 @@ export function PremiumCountryCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-card-hover"
+      className="group flex h-full flex-col rounded-2xl border border-border bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-card-hover"
     >
       <div className="flex items-start justify-between gap-3">
         <span className="text-3xl leading-none" aria-hidden>
@@ -36,7 +36,7 @@ export function PremiumCountryCard({
           {subtitle}
         </p>
       ) : null}
-      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink/70">
+      <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/70">
         {description}
       </p>
     </Link>

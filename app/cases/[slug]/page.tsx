@@ -103,7 +103,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
                 Illustrative story — not a court citation
               </p>
             ) : null}
-            <h1 className="font-heading mt-4 text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+            <h1 className="font-heading mt-4 text-3xl font-bold leading-tight text-ink sm:text-4xl md:text-5xl lg:text-[2.75rem]">
               {c.heroTitle || c.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-ink/75">
