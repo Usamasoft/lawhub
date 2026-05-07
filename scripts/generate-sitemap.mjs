@@ -46,6 +46,7 @@ function addLoc(loc, lastmod, changefreq = "monthly", priority = "0.7") {
 
 addLoc("/", new Date().toISOString().split("T")[0], "weekly", "1.0");
 addLoc("/blog", new Date().toISOString().split("T")[0], "weekly", "0.8");
+addLoc("/about", new Date().toISOString().split("T")[0], "yearly", "0.5");
 addLoc("/privacy", new Date().toISOString().split("T")[0], "yearly", "0.3");
 addLoc("/disclaimer", new Date().toISOString().split("T")[0], "yearly", "0.3");
 addLoc("/contact", new Date().toISOString().split("T")[0], "yearly", "0.4");

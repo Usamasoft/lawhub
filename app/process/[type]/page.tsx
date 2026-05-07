@@ -11,7 +11,12 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { WithSidebar } from "@/components/layout/WithSidebar";
+import { ArticleChrome } from "@/components/article/ArticleChrome";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { LegalWarning } from "@/components/article/LegalWarning";
+import { ArticleSection } from "@/components/article/ArticleSection";
+import { estimateReadingMinutesFromText } from "@/lib/reading-time";
+import { slugifyHeading } from "@/lib/slugify";
 
 export function generateStaticParams() {
   return getAllProcesses().map((p) => ({ type: p.slug }));
@@ -39,6 +44,19 @@ export default function ProcessPage({
   const p = getProcess(params.type);
   if (!p) notFound();
 
+  const blob = [
+    p.intro,
+    ...p.steps.map((s) => s.title + s.description),
+    p.description,
+  ].join(" ");
+  const minutes = estimateReadingMinutesFromText(blob);
+
+  const tocItems = [
+    { id: slugifyHeading("Overview"), label: "Overview" },
+    { id: slugifyHeading("Numbered steps"), label: "Numbered steps" },
+    { id: slugifyHeading("FAQ"), label: "FAQ" },
+  ];
+
   const articleLd = articleJsonLd({
     path: `/process/${p.slug}`,
     title: p.title,
@@ -61,54 +79,59 @@ export default function ProcessPage({
     <>
       <JsonLdScript data={articleLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
-      <WithSidebar sidebar={<AdSlot variant="sidebar" />}>
-        <article>
-          <h1 className="font-serif text-3xl md:text-4xl text-primary font-bold">
-            {p.heroTitle || p.title}
-          </h1>
-          <p className="mt-4 text-lg text-ink/85 leading-relaxed">
-            {p.description}
-          </p>
+      <ArticleChrome tocItems={tocItems}>
+        <article className="pb-8">
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/process/how-court-cases-work", label: "Processes" },
+              { label: p.title.split("|")[0]?.trim() || "Guide" },
+            ]}
+          />
+          <LegalWarning />
+          <header className="border-b border-border pb-8">
+            <h1 className="font-heading text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+              {p.heroTitle || p.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+              {p.description}
+            </p>
+            <p className="mt-4 text-sm font-medium text-slate-500">
+              {minutes} min read · Updated {p.dateModified}
+            </p>
+          </header>
 
           <AdSlot />
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              Overview
-            </h2>
-            <p className="text-ink/85 leading-relaxed whitespace-pre-wrap">
-              {p.intro}
-            </p>
-          </section>
+          <ArticleSection title="Overview">{p.intro}</ArticleSection>
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              Numbered steps
-            </h2>
-            <ol className="list-decimal pl-5 space-y-4 text-ink/85">
+          <ArticleSection title="Numbered steps">
+            <ol className="list-decimal space-y-5 pl-5 marker:font-semibold marker:text-primary">
               {p.steps.map((s, i) => (
                 <li key={i}>
-                  <p className="font-medium text-ink">{s.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed whitespace-pre-wrap">
+                  <p className="font-heading font-semibold text-ink">{s.title}</p>
+                  <p className="mt-2 text-[1.05rem] leading-relaxed text-ink/80 whitespace-pre-wrap">
                     {s.description}
                   </p>
                 </li>
               ))}
             </ol>
-          </section>
+          </ArticleSection>
 
           <AdSlot />
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
+          <section id={slugifyHeading("FAQ")} className="scroll-mt-32">
+            <h2 className="font-heading border-b border-border pb-3 text-xl font-semibold text-primary sm:text-2xl">
               FAQ
             </h2>
-            <FAQAccordion faqs={p.faqs} />
+            <div className="mt-6">
+              <FAQAccordion faqs={p.faqs} />
+            </div>
           </section>
 
           <RelatedLinks items={resolveRelatedLinks(p)} />
         </article>
-      </WithSidebar>
+      </ArticleChrome>
     </>
   );
 }

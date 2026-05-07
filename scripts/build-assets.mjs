@@ -35,6 +35,7 @@ const baseUrl = (
 const staticRoutes = [
   { path: "/", title: "Global Rights & Legal Knowledge Hub", category: "home" },
   { path: "/blog", title: "Legal Blog", category: "blog" },
+  { path: "/about", title: "About", category: "legal" },
   { path: "/privacy", title: "Privacy Policy", category: "legal" },
   { path: "/disclaimer", title: "Disclaimer", category: "legal" },
   { path: "/contact", title: "Contact", category: "legal" },

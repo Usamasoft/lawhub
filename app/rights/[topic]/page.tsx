@@ -12,7 +12,12 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { WithSidebar } from "@/components/layout/WithSidebar";
+import { ArticleChrome } from "@/components/article/ArticleChrome";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { LegalWarning } from "@/components/article/LegalWarning";
+import { ArticleSection } from "@/components/article/ArticleSection";
+import { estimateReadingMinutesFromText } from "@/lib/reading-time";
+import { slugifyHeading } from "@/lib/slugify";
 
 export function generateStaticParams() {
   return getAllRights().map((r) => ({ topic: r.slug }));
@@ -32,6 +37,13 @@ export function generateMetadata({
   });
 }
 
+const RIGHTS_SECTIONS = [
+  "What your rights are (plain-language overview)",
+  "Step-by-step: what to do",
+  "Common mistakes people make",
+  "Real-life style scenarios (illustrative)",
+] as const;
+
 export default function RightsPage({
   params,
 }: {
@@ -39,6 +51,20 @@ export default function RightsPage({
 }) {
   const r = getRights(params.topic);
   if (!r) notFound();
+
+  const blob = [
+    r.whatAreYourRights,
+    ...r.whatToDoSteps,
+    ...r.commonMistakes,
+    ...r.scenarios.map((s) => s.story),
+    r.description,
+  ].join(" ");
+  const minutes = estimateReadingMinutesFromText(blob);
+
+  const tocItems = [
+    ...RIGHTS_SECTIONS.map((t) => ({ id: slugifyHeading(t), label: t })),
+    { id: slugifyHeading("FAQ"), label: "FAQ" },
+  ];
 
   const articleLd = articleJsonLd({
     path: `/rights/${r.slug}`,
@@ -62,102 +88,109 @@ export default function RightsPage({
     <>
       <JsonLdScript data={articleLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
-      <WithSidebar
-        sidebar={
-          <>
-            <AdSlot variant="sidebar" />
-            {r.countries?.length ? (
-              <div className="text-sm border border-slate-200 rounded-lg p-3 bg-surface">
-                <p className="font-semibold text-primary mb-2">Related hubs</p>
-                <ul className="space-y-1">
-                  {r.countries.map((slug) => (
-                    <li key={slug}>
-                      <Link
-                        className="text-primary hover:underline capitalize"
-                        href={`/country/${slug}`}
-                      >
-                        {slug.replace(/-/g, " ")}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </>
+      <ArticleChrome
+        tocItems={tocItems}
+        sidebarNote={
+          r.countries?.length ? (
+            <div className="rounded-2xl border border-border bg-white p-4 shadow-sm">
+              <p className="font-heading text-sm font-semibold text-primary">
+                Related country hubs
+              </p>
+              <ul className="mt-3 space-y-2 text-sm">
+                {r.countries.map((slug) => (
+                  <li key={slug}>
+                    <Link
+                      href={`/country/${slug}`}
+                      className="font-medium text-ink/80 capitalize transition hover:text-primary"
+                    >
+                      {slug.replace(/-/g, " ")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="rounded-2xl border border-border bg-surface/80 p-4 text-xs text-ink/70">
+              Use the outline to jump between explanation, steps, and FAQ.
+            </p>
+          )
         }
       >
-        <article>
-          <h1 className="font-serif text-3xl md:text-4xl text-primary font-bold">
-            {r.heroTitle || r.title}
-          </h1>
-          <p className="mt-4 text-lg text-ink/85 leading-relaxed">
-            {r.description}
-          </p>
+        <article className="pb-8">
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/#rights", label: "Rights" },
+              { label: r.title.split("|")[0]?.trim() || r.title },
+            ]}
+          />
+          <LegalWarning />
+          <header className="border-b border-border pb-8">
+            <h1 className="font-heading text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+              {r.heroTitle || r.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+              {r.description}
+            </p>
+            <p className="mt-4 text-sm font-medium text-slate-500">
+              {minutes} min read · Updated {r.dateModified}
+            </p>
+          </header>
 
           <AdSlot />
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              What your rights are (plain-language overview)
-            </h2>
-            <p className="text-ink/85 leading-relaxed whitespace-pre-wrap">
-              {r.whatAreYourRights}
-            </p>
-          </section>
+          <ArticleSection title={RIGHTS_SECTIONS[0]}>
+            {r.whatAreYourRights}
+          </ArticleSection>
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              Step-by-step: what to do
-            </h2>
-            <ol className="list-decimal pl-5 space-y-2 text-ink/85">
+          <ArticleSection title={RIGHTS_SECTIONS[1]}>
+            <ol className="list-decimal space-y-3 pl-5 marker:font-semibold marker:text-primary">
               {r.whatToDoSteps.map((step, i) => (
                 <li key={i}>{step}</li>
               ))}
             </ol>
-          </section>
+          </ArticleSection>
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              Common mistakes people make
-            </h2>
-            <ul className="list-disc pl-5 space-y-2 text-ink/85">
+          <ArticleSection title={RIGHTS_SECTIONS[2]}>
+            <ul className="list-disc space-y-3 pl-5 marker:text-primary">
               {r.commonMistakes.map((m, i) => (
                 <li key={i}>{m}</li>
               ))}
             </ul>
-          </section>
+          </ArticleSection>
 
           <AdSlot />
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-              Real-life style scenarios (illustrative)
-            </h2>
-            <div className="space-y-6">
+          <ArticleSection title={RIGHTS_SECTIONS[3]}>
+            <div className="space-y-5">
               {r.scenarios.map((s, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-slate-200 bg-white p-4"
+                  className="rounded-2xl border border-border bg-white p-5 shadow-sm"
                 >
-                  <h3 className="font-medium text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm text-ink/85 leading-relaxed whitespace-pre-wrap">
+                  <h3 className="font-heading font-semibold text-primary">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-[1.05rem] leading-relaxed text-ink/80 whitespace-pre-wrap">
                     {s.story}
                   </p>
                 </div>
               ))}
             </div>
-          </section>
+          </ArticleSection>
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
+          <section id={slugifyHeading("FAQ")} className="scroll-mt-32">
+            <h2 className="font-heading border-b border-border pb-3 text-xl font-semibold text-primary sm:text-2xl">
               FAQ
             </h2>
-            <FAQAccordion faqs={r.faqs} />
+            <div className="mt-6">
+              <FAQAccordion faqs={r.faqs} />
+            </div>
           </section>
 
           <RelatedLinks items={resolveRelatedLinks(r)} />
         </article>
-      </WithSidebar>
+      </ArticleChrome>
     </>
   );
 }

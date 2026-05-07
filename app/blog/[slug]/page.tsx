@@ -7,7 +7,11 @@ import { Prose } from "@/components/Prose";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { WithSidebar } from "@/components/layout/WithSidebar";
+import { ArticleChrome } from "@/components/article/ArticleChrome";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { LegalWarning } from "@/components/article/LegalWarning";
+import { estimateReadingMinutesFromText } from "@/lib/reading-time";
+import { slugifyHeading } from "@/lib/slugify";
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((p) => ({ slug: p.slug }));
@@ -35,6 +39,10 @@ export default function BlogPostPage({
   const post = getBlogPost(params.slug);
   if (!post) notFound();
 
+  const minutes = estimateReadingMinutesFromText(
+    post.bodyMarkdown + post.excerpt + post.description,
+  );
+
   const articleLd = articleJsonLd({
     path: `/blog/${post.slug}`,
     title: post.title,
@@ -43,24 +51,51 @@ export default function BlogPostPage({
     dateModified: post.dateModified,
   });
 
+  const tocItems = [
+    { id: slugifyHeading("Article"), label: "Article" },
+    { id: slugifyHeading("Related"), label: "Related" },
+  ];
+
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <WithSidebar sidebar={<AdSlot variant="sidebar" />}>
-        <article>
-          <p className="text-sm text-slate-600">{post.datePublished}</p>
-          <h1 className="font-serif text-3xl md:text-4xl text-primary font-bold mt-2">
-            {post.heroTitle || post.title}
-          </h1>
-          <p className="mt-4 text-lg text-ink/85 leading-relaxed">
-            {post.excerpt}
-          </p>
+      <ArticleChrome tocItems={tocItems}>
+        <article className="pb-8">
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/blog", label: "Blog" },
+              { label: post.title.split("|")[0]?.trim() || "Article" },
+            ]}
+          />
+          <LegalWarning />
+          <header id={slugifyHeading("Article")} className="scroll-mt-32 border-b border-border pb-8">
+            <time className="text-xs font-bold uppercase tracking-wide text-slate-500">
+              {post.datePublished}
+            </time>
+            <h1 className="font-heading mt-3 text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+              {post.heroTitle || post.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+              {post.excerpt}
+            </p>
+            <p className="mt-4 text-sm font-medium text-slate-500">
+              {minutes} min read · Updated {post.dateModified}
+            </p>
+          </header>
           <AdSlot />
-          <Prose markdown={post.bodyMarkdown} className="mt-8" />
+          <div className="mt-10">
+            <Prose markdown={post.bodyMarkdown} className="prose-lg" />
+          </div>
           <AdSlot />
-          <RelatedLinks items={resolveRelatedLinks(post)} heading="Related articles & guides" />
+          <div id={slugifyHeading("Related")} className="scroll-mt-32">
+            <RelatedLinks
+              items={resolveRelatedLinks(post)}
+              heading="Related articles & guides"
+            />
+          </div>
         </article>
-      </WithSidebar>
+      </ArticleChrome>
     </>
   );
 }

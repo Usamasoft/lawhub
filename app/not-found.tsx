@@ -2,17 +2,34 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="font-serif text-3xl text-primary font-semibold">Page not found</h1>
-      <p className="mt-4 text-ink/80">
-        The page may have moved. Start from the homepage or use the site navigation.
-      </p>
-      <Link
-        href="/"
-        className="mt-8 inline-block rounded-md bg-primary px-5 py-2.5 text-white text-sm font-medium hover:opacity-95"
-      >
-        Go home
-      </Link>
+    <div className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-4 py-24">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(30,58,138,0.08),transparent_50%)]" />
+      <div className="relative max-w-lg text-center">
+        <p className="font-heading text-sm font-bold uppercase tracking-widest text-primary">
+          404
+        </p>
+        <h1 className="font-heading mt-3 text-4xl font-bold text-ink md:text-5xl">
+          Page not found
+        </h1>
+        <p className="mt-4 text-lg text-ink/70">
+          The page may have moved, or the link might be out of date. Try search
+          from the homepage or use the navigation menu.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/"
+            className="inline-flex min-h-12 items-center justify-center rounded-2xl bg-primary px-6 text-sm font-semibold text-white shadow-lg shadow-primary/25"
+          >
+            Back to home
+          </Link>
+          <Link
+            href="/#home-search"
+            className="inline-flex min-h-12 items-center justify-center rounded-2xl border border-border bg-white px-6 text-sm font-semibold text-ink"
+          >
+            Search guides
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

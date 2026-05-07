@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { LegalWarning } from "@/components/article/LegalWarning";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Legal Blog | Global Rights & Legal Knowledge Hub",
@@ -26,28 +28,35 @@ export default function BlogIndexPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="font-serif text-3xl md:text-4xl text-primary font-bold">
+      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+        <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Blog" }]} />
+        <LegalWarning />
+        <h1 className="font-heading text-4xl font-bold text-ink md:text-5xl">
           Legal blog
         </h1>
-        <p className="mt-4 text-lg text-ink/85 leading-relaxed">
+        <p className="mt-5 text-lg leading-relaxed text-ink/75">
           Short articles that connect country guides, rights explainers, and
           procedural routes—written for general learning, not tailored advice.
         </p>
-        <ul className="mt-10 space-y-6">
+        <ul className="mt-12 space-y-5">
           {posts.map((p) => (
             <li
               key={p.slug}
-              className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+              className="group rounded-2xl border border-border bg-white p-6 shadow-card transition hover:border-primary/20 hover:shadow-card-hover"
             >
+              <time className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                {p.datePublished}
+              </time>
               <Link
                 href={`/blog/${p.slug}`}
-                className="font-serif text-xl text-primary font-semibold hover:underline"
+                className="mt-2 block font-heading text-xl font-semibold text-primary group-hover:underline"
               >
                 {p.title}
               </Link>
-              <p className="mt-2 text-sm text-slate-600">{p.datePublished}</p>
-              <p className="mt-2 text-ink/80">{p.excerpt}</p>
+              <p className="mt-2 text-ink/75">{p.excerpt}</p>
+              <span className="mt-4 inline-block text-sm font-semibold text-primary">
+                Read more →
+              </span>
             </li>
           ))}
         </ul>

@@ -10,8 +10,13 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { WithSidebar } from "@/components/layout/WithSidebar";
 import type { Metadata } from "next";
+import { ArticleChrome } from "@/components/article/ArticleChrome";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
+import { LegalWarning } from "@/components/article/LegalWarning";
+import { ArticleSection } from "@/components/article/ArticleSection";
+import { estimateReadingMinutesFromText } from "@/lib/reading-time";
+import { slugifyHeading } from "@/lib/slugify";
 
 export function generateStaticParams() {
   return getAllCountries().map((c) => ({ country: c.slug }));
@@ -31,24 +36,15 @@ export function generateMetadata({
   });
 }
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mb-10">
-      <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-        {title}
-      </h2>
-      <div className="text-ink/85 leading-relaxed whitespace-pre-wrap">
-        {children}
-      </div>
-    </section>
-  );
-}
+const SECTION_TITLES = [
+  "Overview of the legal system",
+  "Constitutional rights summary",
+  "Criminal law basics",
+  "Civil law basics",
+  "Police and arrest procedures",
+  "Court system explanation",
+  "Emergency legal rights",
+] as const;
 
 export default function CountryPage({
   params,
@@ -57,6 +53,30 @@ export default function CountryPage({
 }) {
   const c = getCountry(params.country);
   if (!c) notFound();
+
+  const bodyBlob = [
+    c.legalSystemOverview,
+    c.constitutionalRightsSummary,
+    c.criminalLawBasics,
+    c.civilLawBasics,
+    c.policeArrestProcedures,
+    c.courtSystem,
+    c.emergencyLegalRights,
+    (c.sources ?? []).join(" "),
+  ].join(" ");
+
+  const minutes = estimateReadingMinutesFromText(bodyBlob + c.description);
+
+  const tocItems = [
+    ...SECTION_TITLES.map((t) => ({
+      id: slugifyHeading(t),
+      label: t,
+    })),
+    ...(c.sources?.length
+      ? [{ id: slugifyHeading("Official sources"), label: "Official sources" }]
+      : []),
+    { id: slugifyHeading("FAQ"), label: "FAQ" },
+  ];
 
   const articleLd = articleJsonLd({
     path: `/country/${c.slug}`,
@@ -80,77 +100,96 @@ export default function CountryPage({
     <>
       <JsonLdScript data={articleLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
-      <WithSidebar
-        sidebar={
-          <>
-            <AdSlot variant="sidebar" />
-            <p className="text-xs text-slate-600 leading-relaxed border border-slate-200 rounded-lg p-3 bg-surface">
-              Use related links below the article to move between country context,
-              rights topics, and procedural guides.
-            </p>
-          </>
+      <ArticleChrome
+        tocItems={tocItems}
+        sidebarNote={
+          <p className="rounded-2xl border border-border bg-surface/80 p-4 text-xs leading-relaxed text-ink/70">
+            Jump to a section using the outline, or follow related guides at the
+            bottom of the article.
+          </p>
         }
       >
-        <article>
-          <p className="text-sm text-accent font-semibold tracking-wide uppercase">
-            {c.displayName}
-          </p>
-          <h1 className="font-serif text-3xl md:text-4xl text-primary font-bold mt-2">
-            {c.heroTitle || c.title}
-          </h1>
-          <p className="mt-4 text-lg text-ink/85 leading-relaxed">
-            {c.description}
-          </p>
-          <p className="mt-2 text-sm text-slate-600">
-            Last reviewed (content):{" "}
-            {c.lastReviewed || c.dateModified}
-          </p>
+        <article className="pb-8">
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Home" },
+              { href: "/#country-grid", label: "Countries" },
+              { label: c.displayName },
+            ]}
+          />
+          <LegalWarning />
+          <header className="border-b border-border pb-8">
+            <p className="text-xs font-bold uppercase tracking-wider text-accent">
+              {c.displayName}
+            </p>
+            <h1 className="font-heading mt-3 text-4xl font-bold leading-tight text-ink md:text-[2.75rem]">
+              {c.heroTitle || c.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ink/75">
+              {c.description}
+            </p>
+            <p className="mt-4 text-sm font-medium text-slate-500">
+              {minutes} min read · Last reviewed:{" "}
+              {c.lastReviewed || c.dateModified}
+            </p>
+          </header>
 
           <AdSlot />
-          <Section title="Overview of the legal system">
+          <ArticleSection title="Overview of the legal system">
             {c.legalSystemOverview}
-          </Section>
-          <Section title="Constitutional rights summary">
+          </ArticleSection>
+          <ArticleSection title="Constitutional rights summary">
             {c.constitutionalRightsSummary}
-          </Section>
-          <Section title="Criminal law basics">{c.criminalLawBasics}</Section>
-          <Section title="Civil law basics">{c.civilLawBasics}</Section>
+          </ArticleSection>
+          <ArticleSection title="Criminal law basics">
+            {c.criminalLawBasics}
+          </ArticleSection>
+          <ArticleSection title="Civil law basics">{c.civilLawBasics}</ArticleSection>
           <AdSlot />
-          <Section title="Police and arrest procedures">
+          <ArticleSection title="Police and arrest procedures">
             {c.policeArrestProcedures}
-          </Section>
-          <Section title="Court system explanation">{c.courtSystem}</Section>
-          <Section title="Emergency legal rights">
+          </ArticleSection>
+          <ArticleSection title="Court system explanation">
+            {c.courtSystem}
+          </ArticleSection>
+          <ArticleSection title="Emergency legal rights">
             {c.emergencyLegalRights}
-          </Section>
+          </ArticleSection>
 
           {c.sources?.length ? (
-            <section className="mb-10">
-              <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
-                Official sources (starting points)
-              </h2>
-              <ul className="list-disc pl-5 space-y-2 text-sm">
+            <ArticleSection
+              id={slugifyHeading("Official sources")}
+              title="Official sources (starting points)"
+            >
+              <ul className="list-disc space-y-2 pl-5 text-[1.05rem]">
                 {c.sources.map((s) => (
                   <li key={s}>
-                    <a className="text-primary underline break-all" href={s}>
+                    <a
+                      className="font-medium text-primary underline break-all underline-offset-2"
+                      href={s}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {s}
                     </a>
                   </li>
                 ))}
               </ul>
-            </section>
+            </ArticleSection>
           ) : null}
 
-          <section className="mb-10">
-            <h2 className="font-serif text-xl text-primary font-semibold border-b border-slate-200 pb-2 mb-3">
+          <section id={slugifyHeading("FAQ")} className="scroll-mt-32">
+            <h2 className="font-heading border-b border-border pb-3 text-xl font-semibold text-primary sm:text-2xl">
               FAQ
             </h2>
-            <FAQAccordion faqs={c.faqs} />
+            <div className="mt-6">
+              <FAQAccordion faqs={c.faqs} />
+            </div>
           </section>
 
           <RelatedLinks items={resolveRelatedLinks(c)} />
         </article>
-      </WithSidebar>
+      </ArticleChrome>
     </>
   );
 }

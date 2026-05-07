@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { DisclaimerBanner } from "@/components/Disclaimer";
-import { Header } from "@/components/Header";
+import { MainNav } from "@/components/nav/MainNav";
 import { Footer } from "@/components/Footer";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import { getSiteUrl } from "@/lib/site";
 
-const sans = IBM_Plex_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const serif = Source_Serif_4({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400", "600", "700"],
+  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -40,11 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <body className="font-sans min-h-dvh flex flex-col">
         <AdSenseLoader />
         <DisclaimerBanner />
-        <Header />
+        <MainNav />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

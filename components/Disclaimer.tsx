@@ -5,9 +5,9 @@ export function DisclaimerBanner() {
   return (
     <div
       role="note"
-      className="bg-primary text-white text-sm md:text-base py-3 px-4 text-center font-sans"
+      className="relative z-30 border-b border-primary/20 bg-primary px-4 py-3 text-center text-sm text-white md:text-[0.9375rem]"
     >
-      {DISCLAIMER_SHORT}
+      <p className="mx-auto max-w-4xl font-medium leading-snug">{DISCLAIMER_SHORT}</p>
     </div>
   );
 }

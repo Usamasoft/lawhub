@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
+import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -22,40 +23,37 @@ export default function PrivacyPage() {
   return (
     <>
       <JsonLdScript data={articleLd} />
-      <div className="mx-auto max-w-3xl px-4 py-10 prose prose-slate">
-        <h1 className="font-serif text-3xl text-primary font-bold">
-          Privacy policy
-        </h1>
-        <p className="text-ink/85 leading-relaxed mt-4">
+      <div className="mx-auto max-w-3xl px-4 py-12 md:py-16">
+        <Breadcrumbs
+          items={[{ href: "/", label: "Home" }, { label: "Privacy" }]}
+        />
+        <div className="prose prose-slate prose-lg mt-6 max-w-none prose-headings:font-heading prose-h2:text-primary">
+          <h1 className="text-4xl font-bold text-ink">Privacy policy</h1>
+          <p className="mt-4 text-lg text-ink/80">
           This site is designed as a static informational hub. It may use
           third-party scripts you enable (such as advertising providers) subject
           to their own policies. We describe common patterns below, but you
           should review vendor disclosures for any tools you activate in
           production.
-        </p>
-        <h2 className="font-serif text-xl text-primary font-semibold mt-8">
-          Information you provide
-        </h2>
-        <p className="text-ink/85 leading-relaxed mt-2">
+          </p>
+          <h2>Information you provide</h2>
+          <p>
           If you email us via a contact address published on this site, we may
           retain messages only as needed to respond. Do not send confidential or
           urgent legal facts solely through informal channels.
-        </p>
-        <h2 className="font-serif text-xl text-primary font-semibold mt-8">
-          Analytics and ads
-        </h2>
-        <p className="text-ink/85 leading-relaxed mt-2">
+          </p>
+          <h2>Analytics and ads</h2>
+          <p>
           If you configure advertising or analytics in your deployment, those
           providers may process device data as described in their policies.
           Disable or replace components you do not want.
-        </p>
-        <h2 className="font-serif text-xl text-primary font-semibold mt-8">
-          Children
-        </h2>
-        <p className="text-ink/85 leading-relaxed mt-2">
+          </p>
+          <h2>Children</h2>
+          <p>
           This site is intended for a general audience and does not knowingly
           collect children’s data as part of its core static content.
-        </p>
+          </p>
+        </div>
       </div>
     </>
   );
