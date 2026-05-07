@@ -27,4 +27,6 @@ JSON files live under `content/`. Add pages by adding validated JSON; use `npm r
 
 ## Vercel
 
-Use the Next.js preset, or deploy the `out/` directory as static assets if you prefer pure static hosting after `npm run build`.
+This repo uses `output: 'export'` (static HTML in **`out/`**). The included [`vercel.json`](vercel.json) sets **`outputDirectory`: `out`** and **`framework`: `null`** so Vercel deploys it as a **static** site instead of the default Next.js server layout (which would 404 for this setup).
+
+If you already created the project with the Next.js preset, open **Project → Settings → General → Build & Development Settings**, clear overrides that conflict, or redeploy after this `vercel.json` is on your default branch.
