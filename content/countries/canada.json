@@ -1,0 +1,33 @@
+{
+  "slug": "canada",
+  "title": "Canada Legal System Overview | Criminal, Civil & Charter Basics",
+  "description": "An introductory map of Canada’s legal system: Charter themes at a high level, criminal and civil basics, policing notes, courts, and emergencies.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "Canada",
+  "heroTitle": "Canada legal hub",
+  "legalSystemOverview": "Canada divides powers between federal and provincial governments. Parliament enacts federal criminal law; provinces administer justice and regulate many civil matters including property, contracts, and most landlord-tenant topics. Indigenous legal orders and treaty contexts add additional complexity requiring specialized guidance.",
+  "constitutionalRightsSummary": "The Canadian Charter of Rights and Freedoms limits government action in areas it governs. Common topics include legal rights on arrest and trial, equality rights, and fundamental freedoms. Remedies may exclude private disputes unless government action is involved.",
+  "criminalLawBasics": "Criminal law is largely federal; procedures include investigation, charging, bail, trial, and sentencing. Provincial prosecution services and courts operationalize many steps. Youth justice has separate frameworks.",
+  "civilLawBasics": "Provincial law dominates private disputes: small claims, superior courts, and specialized tribunals for human rights, landlord issues, and workplace matters depending on province.",
+  "policeArrestProcedures": "Police powers include investigation, arrest, and search rules governed by statute and Charter litigation outcomes. People often ask about detention, counsel access, and release conditions. Documentation and counsel matter early.",
+  "courtSystem": "Provincial courts of first instance, appellate courts, and the Supreme Court of Canada create a layered system. Administrative tribunals resolve many regulatory disputes before courts review decisions.",
+  "emergencyLegalRights": "Emergencies may trigger extraordinary measures; governments sometimes face later legal challenges. Separate immediate safety needs from long-term legal questions and keep records.",
+  "sources": ["https://www.canada.ca/", "https://www.scc-csc.ca/"],
+  "faqs": [
+    {
+      "question": "Why does my province matter so much?",
+      "answer": "Many civil rules and tribunals are provincial. Even criminal procedure has provincial operational differences within federal criminal law."
+    },
+    {
+      "question": "Does this cover Indigenous legal issues?",
+      "answer": "Only superficially. These topics often require specialized counsel and community resources."
+    }
+  ],
+  "relatedRights": ["arrest-rights", "tenant-rights", "immigration-rights"],
+  "relatedProcess": ["police-report-basics", "civil-lawsuit-basics"],
+  "relatedBlog": ["cross-border-remote-work-basics"],
+  "relatedFaq": ["faq-evidence-basics"]
+}

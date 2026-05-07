@@ -1,0 +1,22 @@
+{
+  "slug": "complaint-system-guide",
+  "title": "Complaint Systems Guide | Regulators, Ombuds & Tribunals",
+  "description": "Step-by-step pattern for escalating complaints through agencies and tribunals—always check local routes.",
+  "status": "published",
+  "datePublished": "2026-03-10",
+  "dateModified": "2026-05-01",
+  "intro": "Many problems resolve faster through regulators than courts: banks, telecoms, landlords, employers, universities, and governments often have complaint ladders. Success depends on choosing the correct body and meeting formal requirements.",
+  "steps": [
+    { "title": "Define the problem legally", "description": "Consumer issue, human rights issue, workplace issue, or administrative decision? Categories steer the route." },
+    { "title": "Use internal complaints first", "description": "Many systems require exhausting internal channels within time limits." },
+    { "title": "Collect a paper trail", "description": "Contracts, policies, dates, names, and screenshots strengthen credibility." },
+    { "title": "File with the regulator or ombudsman", "description": "Complete forms precisely; missing fields delay outcomes." },
+    { "title": "Track timelines", "description": "Agencies publish expected response windows. Follow up in writing when overdue." },
+    { "title": "Judicial review or court", "description": "If agency outcomes fail, some systems allow appeals with strict deadlines." }
+  ],
+  "faqs": [
+    { "question": "Are regulators faster than courts?", "answer": "Sometimes, but backlog varies. Urgent harm may need different emergency tools." }
+  ],
+  "relatedRights": ["consumer-rights", "employee-rights"],
+  "relatedBlog": ["eu-consumer-tools-overview"]
+}

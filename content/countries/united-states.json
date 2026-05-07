@@ -1,0 +1,33 @@
+{
+  "slug": "united-states",
+  "title": "USA Legal System Overview | Federal & State Basics",
+  "description": "A plain-language map of the U.S. legal system: rights language at a high level, criminal and civil basics, policing themes, courts, and emergency notes.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "United States",
+  "heroTitle": "United States legal hub",
+  "legalSystemOverview": "The United States divides authority among federal and state governments. Many everyday legal answers are state-specific—family law, landlord-tenant rules, and much criminal procedure—while federal law dominates areas like immigration, some civil rights enforcement, bankruptcy, and certain interstate commerce topics. Courts include trial courts, appellate courts, and the U.S. Supreme Court for federal constitutional questions and select federal appeals.",
+  "constitutionalRightsSummary": "The U.S. Constitution and Bill of Rights set foundational limits on government power and define famous guarantees like free speech, due process, and protections in criminal investigations. Many protections apply against federal power; some apply against states through later interpretations. Statutes and state constitutions add additional layers.",
+  "criminalLawBasics": "Criminal offenses are defined by statute. Prosecutors represent the government; defense counsel represents the accused. Procedure includes investigation, charging, pretrial motions, trial or plea, sentencing, and appeal. Protections and pitfalls vary widely by state and case type.",
+  "civilLawBasics": "Civil litigation covers disputes between people or entities: contracts, torts, property, employment claims, and more. Procedures differ by state and court: filing a complaint, discovery, motions, trial, and appeals. Many cases settle before trial.",
+  "policeArrestProcedures": "Police practices combine constitutional rules, state statutes, local policies, and departmental training. Arrests, stops, searches, and interrogation raise recurring questions about warrants, probable cause, and Miranda warnings—always with jurisdiction-specific nuance.",
+  "courtSystem": "State court systems handle most cases. Federal courts hear specific categories defined by jurisdiction rules. Specialized forums include immigration courts, bankruptcy courts, and administrative adjudication inside agencies for some disputes.",
+  "emergencyLegalRights": "Emergencies like natural disasters or ongoing violence may trigger special government powers and humanitarian measures. Legal rights still exist—housing protections may shift, detention rules may be contested—but prioritize safety and official emergency guidance when harm is imminent.",
+  "sources": ["https://www.usa.gov/", "https://www.supremecourt.gov/"],
+  "faqs": [
+    {
+      "question": "Why can two U.S. states differ so much?",
+      "answer": "Federalism allows states to make many rules independently within constitutional limits. Always check the state where you live or where the dispute arose."
+    },
+    {
+      "question": "Does this page cover immigration court?",
+      "answer": "Only at a high level. Immigration cases often require specialized forms and counsel because outcomes are fact-driven."
+    }
+  ],
+  "relatedRights": ["arrest-rights", "employee-rights", "immigration-rights"],
+  "relatedProcess": ["bail-process-overview", "how-court-cases-work"],
+  "relatedBlog": ["cross-border-remote-work-basics"],
+  "relatedFaq": ["faq-immigration-forms"]
+}

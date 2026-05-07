@@ -1,0 +1,21 @@
+{
+  "slug": "bail-process-overview",
+  "title": "Bail Process Explained (General Concepts)",
+  "description": "Introductory explainer on bail themes: release, conditions, and common misconceptions—highly jurisdiction-specific in practice.",
+  "status": "published",
+  "datePublished": "2026-03-10",
+  "dateModified": "2026-05-01",
+  "intro": "Bail or pretrial release decides whether an accused person stays in custody before trial and under what conditions. Cultures and statutes differ: some systems emphasize money bail; others emphasize supervision and risk assessment.",
+  "steps": [
+    { "title": "Initial detention review", "description": "Many systems require prompt court or judicial officer review after arrest." },
+    { "title": "Risk factors", "description": "Flight risk, danger to community, case severity, and ties to the jurisdiction may matter." },
+    { "title": "Release types", "description": "Recognizance, bond, sureties, curfews, travel bans, or electronic monitoring can appear." },
+    { "title": "Conditions", "description": "No-contact orders or reporting duties are common when alleged harm involves people." },
+    { "title": "Violations", "description": "Breaching bail can mean rearrest and additional charges or sanctions depending on system." }
+  ],
+  "faqs": [
+    { "question": "Is bail always money?", "answer": "No. Many jurisdictions use non-financial release tools. Check local practice." }
+  ],
+  "relatedRights": ["arrest-rights"],
+  "relatedCases": ["illustrative-arrest-timeline"]
+}

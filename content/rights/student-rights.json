@@ -1,0 +1,42 @@
+{
+  "slug": "student-rights",
+  "title": "Student Rights Basics | Discipline, Privacy & Housing Context",
+  "description": "Introductory explainer for students: institutional policies, academic integrity processes, privacy themes, and off-campus housing links.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["united-kingdom", "united-states", "canada", "australia"],
+  "whatAreYourRights": "Student life mixes contract law with institutional rules: enrollment agreements, codes of conduct, academic integrity panels, disability accommodations, discrimination protections, and campus safety measures. Off-campus housing often falls under landlord-tenant law rather than campus rules. International students may face additional immigration compliance pressures separate from academic decisions.",
+  "whatToDoSteps": [
+    "Read your institution’s code of conduct and appeals process.",
+    "Keep copies of grades, emails, and accommodation letters.",
+    "If accused of misconduct, understand timelines for responses.",
+    "Separate academic issues from immigration issues and seek appropriate help.",
+    "For housing, treat the lease as a legal contract—not dorm politics."
+  ],
+  "commonMistakes": [
+    "Assuming informal chats replace official procedures.",
+    "Ignoring attendance impacts on visa status where relevant.",
+    "Signing leases without reading bond/deposit rules.",
+    "Posting about cases in ways that worsen disputes."
+  ],
+  "scenarios": [
+    {
+      "title": "Academic integrity hearing",
+      "story": "A student receives an accusation with short notice. Many schools allow advisors or support people, but rules differ. Appeals may be limited—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are schools like courts?",
+      "answer": "Not usually, but procedural fairness expectations exist in many systems. Review the handbook."
+    },
+    {
+      "question": "Who handles discrimination complaints?",
+      "answer": "Often internal offices plus external human rights routes depending on jurisdiction."
+    }
+  ],
+  "relatedRights": ["tenant-rights", "immigration-rights"],
+  "relatedBlog": ["how-to-read-a-statute-safely"],
+  "relatedFaq": ["faq-evidence-basics"]
+}

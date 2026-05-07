@@ -1,0 +1,36 @@
+{
+  "slug": "pakistan",
+  "title": "Pakistan Legal System Overview | Rights, Courts & Police Basics",
+  "description": "Beginner-friendly overview of Pakistan’s legal system: constitutional themes, criminal and civil basics, police contact, courts, and emergency concepts.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "Pakistan",
+  "heroTitle": "Pakistan legal hub",
+  "legalSystemOverview": "Pakistan’s legal order blends constitutional law, statutes, Islamic jurisprudence in selected domains, and common-law style judicial methods in many civil and commercial areas. Federal and provincial institutions share responsibilities, so practical answers often depend on location and subject matter. This overview explains typical roles of legislatures, executives, regulators, and courts at a high level.",
+  "constitutionalRightsSummary": "Pakistan’s Constitution includes familiar categories of fundamental rights—speech, association, equality, due process ideas, and protections for arrest and fair trial in broad terms. Enforcement happens through courts and sometimes specialized forums. Rights are not unlimited: statutes and reasonable restrictions may apply. Always read the exact constitutional text alongside later court interpretations for precision.",
+  "criminalLawBasics": "Criminal law generally defines offenses, penalties, and procedures for investigation and trial. Police may investigate, prosecutors pursue charges, and courts decide guilt and punishment. Many procedural protections exist in theory—like review of detention—but practice can vary by forum and resources. If you are accused of a crime, treat timelines, bail questions, and evidence issues as fact-specific.",
+  "civilLawBasics": "Civil law covers private disputes: contracts, property, family matters, and tort-like claims. Cases may begin in lower courts and move through appeals depending on stakes and rules. Alternate dispute resolution and specialized tribunals exist for some topics. Documentation and written pleadings matter more than in everyday conversations online.",
+  "policeArrestProcedures": "Police powers include investigation, arrest under legal standards, and recording information. People commonly ask when an arrest requires a warrant, when searches are permitted, and how to document mistreatment. Oversight bodies, complaints mechanisms, and court review may exist, but routes vary. If you need to report abuse or wrongful detention, keep notes and seek local counsel quickly.",
+  "courtSystem": "Pakistan’s judiciary includes Supreme Court and high courts with review and constitutional roles, along with district and sessions structures handling most first-instance criminal work and much civil litigation. Specialized courts or tribunals may hear tax, banking, anti-corruption, or service matters. Appeals follow procedural rules that are easy to get wrong without help.",
+  "emergencyLegalRights": "In emergencies involving safety, medical needs, or disaster, humanitarian response agencies may be primary. Legal rights still matter—like access to shelter rules or identity documentation—but processes can become chaotic. Separate true emergencies from legal disputes: call emergency services when appropriate, then document facts for later legal questions.",
+  "sources": [
+    "https://www.supremecourt.gov.pk/",
+    "https://www.na.gov.pk/"
+  ],
+  "faqs": [
+    {
+      "question": "Is this page legal advice for Pakistan?",
+      "answer": "No. It is general education only. Consult a qualified lawyer for your situation."
+    },
+    {
+      "question": "Why do answers differ by province?",
+      "answer": "Some topics split across federal and provincial law, and local enforcement practices can differ. Verify with official sources for your province."
+    }
+  ],
+  "relatedRights": ["arrest-rights", "tenant-rights", "consumer-rights"],
+  "relatedProcess": ["police-report-basics", "how-court-cases-work"],
+  "relatedBlog": ["how-to-read-a-statute-safely"],
+  "relatedFaq": ["faq-evidence-basics"]
+}

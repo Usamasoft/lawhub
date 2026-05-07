@@ -1,0 +1,36 @@
+{
+  "name": "legal-hub",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/build-assets.mjs",
+    "prebuild": "node scripts/build-assets.mjs",
+    "build": "next build",
+    "postbuild": "node scripts/generate-sitemap.mjs",
+    "dev": "next dev",
+    "start": "serve out -p 3000",
+    "lint": "next lint",
+    "scaffold": "node scripts/scaffold-content.mjs"
+  },
+  "dependencies": {
+    "fuse.js": "^7.1.0",
+    "next": "14.2.35",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.35",
+    "postcss": "^8",
+    "serve": "^14.2.4",
+    "@tailwindcss/typography": "^0.5.16",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+}

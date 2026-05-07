@@ -1,0 +1,21 @@
+{
+  "slug": "police-report-basics",
+  "title": "How to File a Police Report (General Step-by-Step)",
+  "description": "Numbered guide to preparing information for police reporting across common systems—verify local portals and emergency rules.",
+  "status": "published",
+  "datePublished": "2026-03-10",
+  "dateModified": "2026-05-01",
+  "intro": "Filing a police report is a formal way to document an incident. Procedures differ by country and city. Use emergency numbers when there is immediate danger. This guide helps you prepare facts calmly.",
+  "steps": [
+    { "title": "Ensure safety first", "description": "Move to a safe place and seek medical help if needed. Separate emergencies from later reporting needs." },
+    { "title": "Gather identifiers", "description": "Collect times, locations, vehicle details, suspect descriptions, and witness contact information if available." },
+    { "title": "Preserve evidence lawfully", "description": "Photos, receipts, and messages can matter. Do not tamper with crime scenes or digital evidence paths you do not understand." },
+    { "title": "Choose the correct channel", "description": "Some places accept online reports for non-emergencies; others require in-person visits. Check official police guidance." },
+    { "title": "Request a reference number", "description": "Write down report numbers and officer names. They help insurers and later legal steps." },
+    { "title": "Follow up in writing", "description": "If you need updates, use official contact methods and keep copies." }
+  ],
+  "faqs": [
+    { "question": "What if police refuse to register a report?", "answer": "Many jurisdictions have oversight mechanisms, but routes vary. Document the attempt and seek local counsel or victim support organizations." }
+  ],
+  "relatedRights": ["arrest-rights"]
+}

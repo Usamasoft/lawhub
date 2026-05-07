@@ -1,0 +1,33 @@
+{
+  "slug": "united-kingdom",
+  "title": "UK Legal System Overview | Rights, Policing & Courts (Intro)",
+  "description": "High-level guide to the UK legal system with notes on regional differences: rights concepts, criminal and civil basics, policing themes, courts, and emergencies.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "United Kingdom",
+  "heroTitle": "United Kingdom legal hub",
+  "legalSystemOverview": "The UK is not a single uniform legal system: England and Wales share one major system, Scotland has its own traditions, and Northern Ireland differs in important details. Parliament makes statutes; common law develops through courts. Many regulators handle consumer, data, and sector-specific issues outside traditional courts.",
+  "constitutionalRightsSummary": "The UK Human Rights Act incorporates European Convention rights into domestic law in a framework that evolves with legislation and court decisions. Additional equality and employment protections exist in statutes. Language matters: a right may be enforced differently depending on forum and remedies.",
+  "criminalLawBasics": "Criminal offenses, investigations by police, charging decisions, courts, and sentencing depend on jurisdiction within the UK. Procedure labels and protections differ—do not assume England-and-Wales explanations apply in Scotland without checking.",
+  "civilLawBasics": "Civil disputes include contract, tort, housing, and many regulatory matters. County courts and other civil routes handle many claims; some areas have specialized tribunals for housing deposits, employment, immigration, and benefits.",
+  "policeArrestProcedures": "Police powers and safeguards vary by jurisdiction. Questions often arise about arrest, detention time limits, searches, legal advice access, and complaints to oversight bodies. Practical steps include asking for written information and keeping a timeline.",
+  "courtSystem": "A layered court structure handles criminal and civil work with appeals routes that vary by nation within the UK. Supreme Court serves the UK on many issues while respecting devolved competence boundaries.",
+  "emergencyLegalRights": "Emergencies may engage civil contingency measures and policing powers. For immediate danger, contact local emergency services. For later legal questions, document decisions and seek counsel in the correct UK nation.",
+  "sources": ["https://www.gov.uk/", "https://www.parliament.uk/"],
+  "faqs": [
+    {
+      "question": "Is England and Wales the same as the UK legally?",
+      "answer": "No. The UK contains multiple legal systems. Check which nation applies to your facts."
+    },
+    {
+      "question": "Can EU law still matter?",
+      "answer": "Some topics retain EU-related influences or parallel UK rules, but specifics change over time. Use official UK guidance for current rules."
+    }
+  ],
+  "relatedRights": ["tenant-rights", "employee-rights", "student-rights"],
+  "relatedProcess": ["complaint-system-guide", "civil-lawsuit-basics"],
+  "relatedBlog": ["how-to-read-a-statute-safely"],
+  "relatedFaq": ["faq-tenant-notices"]
+}

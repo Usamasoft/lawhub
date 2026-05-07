@@ -1,0 +1,25 @@
+{
+  "slug": "faq-workplace-complaints",
+  "title": "FAQ: Workplace Complaints & Retaliation Fears",
+  "description": "FAQs about reporting workplace problems, retaliation themes, and documentation—general education only.",
+  "status": "published",
+  "datePublished": "2026-04-12",
+  "dateModified": "2026-05-01",
+  "topicSummary": "Workplace complaints intersect with HR policy, labor agencies, and sometimes criminal harassment law depending on facts.",
+  "faqs": [
+    {
+      "question": "Should I complain in writing?",
+      "answer": "Often yes, because it creates a timestamp. Follow internal policies where required."
+    },
+    {
+      "question": "What if I face demotion after reporting?",
+      "answer": "Retaliation protections exist in many systems but require proof pathways. Seek counsel urgently for deadlines."
+    },
+    {
+      "question": "Can I record a meeting with my manager?",
+      "answer": "Consent and workplace rules vary. Some recordings are unlawful or usable against you—check local law."
+    }
+  ],
+  "relatedRights": ["employee-rights"],
+  "relatedProcess": ["complaint-system-guide"]
+}

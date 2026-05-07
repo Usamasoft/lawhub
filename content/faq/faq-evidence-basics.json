@@ -1,0 +1,25 @@
+{
+  "slug": "faq-evidence-basics",
+  "title": "FAQ: Evidence Basics for Non-Lawyers",
+  "description": "Frequently asked questions about evidence ideas: documents, witnesses, and common misconceptions—general information only.",
+  "status": "published",
+  "datePublished": "2026-04-12",
+  "dateModified": "2026-05-01",
+  "topicSummary": "Evidence rules decide what a decision-maker can consider. This FAQ avoids jurisdiction-specific codes and focuses on practical habits.",
+  "faqs": [
+    {
+      "question": "Are screenshots enough?",
+      "answer": "Sometimes. Authenticity and context may be challenged. Preserve originals when possible and note timestamps lawfully."
+    },
+    {
+      "question": "Can I record conversations?",
+      "answer": "Laws differ widely on one-party versus all-party consent. A recording can help—or create legal risk—depending on place and method."
+    },
+    {
+      "question": "Do emails count as evidence?",
+      "answer": "Often yes, but you may need metadata or witnesses to prove reliability. Organize threads chronologically."
+    }
+  ],
+  "relatedProcess": ["civil-lawsuit-basics"],
+  "relatedCases": ["illustrative-contract-dispute"]
+}

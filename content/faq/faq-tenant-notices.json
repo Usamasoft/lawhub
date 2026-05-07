@@ -1,0 +1,25 @@
+{
+  "slug": "faq-tenant-notices",
+  "title": "FAQ: Tenant Notices & Ending Tenancies (General)",
+  "description": "FAQs about notice periods, written notices, and common timeline myths—verify locally.",
+  "status": "published",
+  "datePublished": "2026-04-12",
+  "dateModified": "2026-05-01",
+  "topicSummary": "Notice rules are easy to misunderstand because leases and statutes interact. These answers are intentionally high-level.",
+  "faqs": [
+    {
+      "question": "Does a text message count as notice?",
+      "answer": "Maybe not. Many systems require specific forms or delivery methods for eviction notices or lease endings."
+    },
+    {
+      "question": "If I pay late once, can I be evicted immediately?",
+      "answer": "Usually not without a process, but lease terms and local emergency rules matter."
+    },
+    {
+      "question": "What if my landlord harasses me to leave?",
+      "answer": "Harassment may be unlawful in many places. Document events and seek local tenant support quickly."
+    }
+  ],
+  "relatedRights": ["tenant-rights"],
+  "relatedProcess": ["civil-lawsuit-basics"]
+}

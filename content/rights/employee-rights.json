@@ -1,0 +1,42 @@
+{
+  "slug": "employee-rights",
+  "title": "Employee Rights Basics | Workplace Issues Without Jargon",
+  "description": "General explainer on workplace rights topics: contracts, complaints, common mistakes, and scenarios—verify with local labor laws and counsel.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["united-states", "united-kingdom", "european-union", "canada", "australia"],
+  "whatAreYourRights": "Employment relationships blend contract terms, statutes, and sometimes collective agreements or workplace policies. Typical topics include wages and hours, termination notice, discrimination and harassment complaints, workplace safety, and privacy of personal data. Enforcement often goes through specialized tribunals or agencies before courts.",
+  "whatToDoSteps": [
+    "Read your contract, handbook, and pay slips carefully.",
+    "Save emails and messages in a secure, lawful way.",
+    "Identify the correct complaint route: HR, union, or regulator.",
+    "Note deadlines—many employment claims are time-limited.",
+    "Seek counsel if termination or legal threats appear."
+  ],
+  "commonMistakes": [
+    "Assuming informal promises are legally binding without checking.",
+    "Missing short complaint windows.",
+    "Publicly posting details that create legal risk.",
+    "Signing severance papers under pressure without review."
+  ],
+  "scenarios": [
+    {
+      "title": "Sudden termination",
+      "story": "An employee receives termination without written reasons. Whether that is lawful depends on jurisdiction, contract, and status. Some places require notice or process; others emphasize at-will concepts—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is this page enough to file a claim?",
+      "answer": "No. It is background reading. Filing rules depend on your location and claim type."
+    },
+    {
+      "question": "What about independent contractors?",
+      "answer": "Classification rules vary. Some protections apply only to employees under local tests."
+    }
+  ],
+  "relatedProcess": ["complaint-system-guide"],
+  "relatedBlog": ["cross-border-remote-work-basics"],
+  "relatedFaq": ["faq-workplace-complaints"]
+}

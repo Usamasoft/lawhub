@@ -1,0 +1,42 @@
+{
+  "slug": "tenant-rights",
+  "title": "Tenant Rights Explainer | Leases, Deposits & Evictions (General)",
+  "description": "Step-by-step style introduction to common tenant themes worldwide: notices, deposits, habitability ideas, and mistakes—not legal advice.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["united-kingdom", "european-union", "canada", "australia", "united-states"],
+  "whatAreYourRights": "Rental relationships are governed by lease contracts plus landlord-tenant statutes and local regulations. Frequent themes include deposit protection, repair responsibilities, entry notice rules, rent increases, and eviction procedures. Courts and tribunals often enforce written timelines strictly—missing a step can change outcomes.",
+  "whatToDoSteps": [
+    "Keep a copy of the lease and any amendments.",
+    "Document issues with dated photos and written notices when allowed.",
+    "Communicate in writing for serious disputes when possible.",
+    "Research local eviction notice requirements before assuming you must leave.",
+    "Seek local tenant unions or legal clinics for forms."
+  ],
+  "commonMistakes": [
+    "Withholding rent without following legal procedures where required.",
+    "Assuming a landlord’s verbal threat equals a lawful eviction.",
+    "Ignoring official court or tribunal mail.",
+    "Damaging property when angry—this can create liability."
+  ],
+  "scenarios": [
+    {
+      "title": "Mold and repairs",
+      "story": "A tenant reports mold. The landlord delays. Many jurisdictions have habitability standards, but exact duties and repair processes differ. Local agencies may inspect—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can my landlord enter anytime?",
+      "answer": "Usually no, but entry rules vary. Check local statutes and your lease."
+    },
+    {
+      "question": "Are rent control rules universal?",
+      "answer": "No. Some places have strict caps; others have market rents with limited controls."
+    }
+  ],
+  "relatedCases": ["illustrative-tenant-deposit"],
+  "relatedProcess": ["civil-lawsuit-basics"],
+  "relatedFaq": ["faq-tenant-notices"]
+}

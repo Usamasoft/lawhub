@@ -1,0 +1,23 @@
+{
+  "slug": "illustrative-arrest-timeline",
+  "title": "Case Explainer: Custody Timeline Questions (Illustrative)",
+  "description": "Story-style explainer about detention timelines and counsel access themes—illustrative only, not jurisdiction-specific advice.",
+  "status": "published",
+  "datePublished": "2026-03-01",
+  "dateModified": "2026-05-01",
+  "isIllustrative": true,
+  "background": "A person is detained after an incident near a protest. They are unsure what they are accused of and when they can speak to a lawyer. Family members cannot reach them for several hours.",
+  "timelineSteps": [
+    "On-site detention and transport to a station.",
+    "Booking-style steps: identity checks and recording.",
+    "An interview is offered; the person asks for counsel.",
+    "A prosecutor or officer decides next steps about charges or release.",
+    "A court or tribunal may review detention depending on system."
+  ],
+  "courtDecision": "Illustrative only: outcomes vary widely. Some systems require prompt judicial review; others emphasize charging deadlines; others depend on local policy.",
+  "outcome": "The story ends with conditional release and a future court date—purely illustrative.",
+  "lessonLearned": "Early documentation and lawful requests for counsel matter; assumptions from media or other countries can mislead.",
+  "relatedRights": ["arrest-rights"],
+  "relatedProcess": ["bail-process-overview"],
+  "relatedFaq": ["faq-evidence-basics"]
+}

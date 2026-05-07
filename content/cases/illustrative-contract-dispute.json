@@ -1,0 +1,29 @@
+{
+  "slug": "illustrative-contract-dispute",
+  "title": "Case Explainer: A Small Business Contract Mix-Up (Illustrative)",
+  "description": "Story-style walkthrough of a simplified contract dispute: facts, steps, outcome themes, and lessons—illustrative, not a real case citation.",
+  "status": "published",
+  "datePublished": "2026-03-01",
+  "dateModified": "2026-05-01",
+  "isIllustrative": true,
+  "background": "Two small businesses agreed by email to a service package. The buyer thought refunds were allowed anytime; the seller thought deposits were non-refundable after work began. Invoices referenced a template terms link the buyer never opened.",
+  "timelineSteps": [
+    "Emails exchanged with different assumptions about a key term.",
+    "Work started; buyer paid a deposit.",
+    "Buyer canceled mid-project citing dissatisfaction.",
+    "Seller claimed the deposit covered sunk costs; buyer threatened court.",
+    "A mediator clarified written evidence gaps and helped split losses."
+  ],
+  "courtDecision": "This illustrative story does not quote a real court. In many systems, judges look for offer, acceptance, written terms, and conduct implying agreement. Oral or informal deals can be enforceable but harder to prove.",
+  "outcome": "The parties settled with a partial refund and a written termination agreement—an outcome that depends heavily on facts and local contract rules.",
+  "lessonLearned": "Put material terms in one readable document before money moves; ambiguity becomes expensive.",
+  "faqs": [
+    {
+      "question": "Is this a real judgment?",
+      "answer": "No. It is a teaching narrative labeled illustrative."
+    }
+  ],
+  "relatedRights": ["consumer-rights"],
+  "relatedProcess": ["civil-lawsuit-basics"],
+  "relatedBlog": ["how-to-read-a-statute-safely"]
+}

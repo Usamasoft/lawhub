@@ -1,0 +1,42 @@
+{
+  "slug": "immigration-rights",
+  "title": "Immigration Rights & Processes (High Level) | Visas, Appeals & Basics",
+  "description": "Non-exhaustive orientation to immigration topics: categories, documentation habits, common errors, and when to hire counsel.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["united-states", "canada", "european-union", "united-kingdom", "australia"],
+  "whatAreYourRights": "Immigration systems allocate lawful status through visas, permits, refugee protection, family sponsorship, work programs, and citizenship pathways. Rights during processing may include privacy protections, appeal or review routes, detention safeguards in some contexts, and access to translators in many proceedings. Small form mistakes can have large consequences, so official instructions matter more than general articles.",
+  "whatToDoSteps": [
+    "Download the current official checklist for your application type.",
+    "Copy every form before submission and track payment receipts.",
+    "Respond to requests by stated deadlines or request extensions lawfully.",
+    "Keep passport stamps, travel records, and employment letters organized.",
+    "Consult a qualified immigration lawyer for refusal or detention risk."
+  ],
+  "commonMistakes": [
+    "Relying on outdated forum posts for forms that change yearly.",
+    "Working without authorization where prohibited.",
+    "Missing biometrics or medical exam appointments.",
+    "Overstaying even briefly without understanding grace rules—if any."
+  ],
+  "scenarios": [
+    {
+      "title": "Student visa to work confusion",
+      "story": "A student assumes part-time work is always allowed. Many countries restrict hours or employer types. A compliance error can affect future status—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can this website tell me if I qualify?",
+      "answer": "No. Eligibility is fact-specific and must be checked with official tools and professionals."
+    },
+    {
+      "question": "What if I face removal or deportation?",
+      "answer": "Treat it as urgent. Seek counsel immediately and preserve all documents."
+    }
+  ],
+  "relatedProcess": ["complaint-system-guide"],
+  "relatedBlog": ["cross-border-remote-work-basics"],
+  "relatedFaq": ["faq-immigration-forms"]
+}

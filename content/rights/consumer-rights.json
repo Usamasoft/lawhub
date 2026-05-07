@@ -1,0 +1,42 @@
+{
+  "slug": "consumer-rights",
+  "title": "Consumer Protection Rights | Refunds, Warranties & Complaints",
+  "description": "General overview of consumer protection patterns: unfair practices themes, chargebacks, regulators, and common pitfalls—check your jurisdiction.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["european-union", "united-kingdom", "united-states", "canada", "australia"],
+  "whatAreYourRights": "Consumer law tries to stop unfair commercial practices, unsafe products, and misleading advertising. Tools may include cooling-off periods, statutory warranties, refund duties, unfair contract terms review, and sector regulators for telecom, finance, privacy, and utilities. Outcomes depend on purchase channel, business size, and cross-border sales rules.",
+  "whatToDoSteps": [
+    "Save receipts, order confirmations, and serial numbers.",
+    "Contact the seller in writing with a clear request and deadline.",
+    "Use card chargeback rules only when applicable and honest.",
+    "Escalate to a national consumer agency or ombudsman if available.",
+    "For injuries or major harms, seek counsel early."
+  ],
+  "commonMistakes": [
+    "Accepting a verbal promise instead of written settlement terms.",
+    "Missing return windows due to unread fine print.",
+    "Assuming EU rights automatically apply to every online purchase worldwide.",
+    "Posting exaggerations online that create defamation risk."
+  ],
+  "scenarios": [
+    {
+      "title": "Defective laptop after 40 days",
+      "story": "A device fails right after a return window ends. Some laws impose repair or replace duties beyond store policies—others do not. Evidence and local statutes decide—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are ‘no refund’ signs always lawful?",
+      "answer": "Not necessarily. Mandatory consumer rules may override store policies in some places."
+    },
+    {
+      "question": "What about subscriptions?",
+      "answer": "Auto-renewal and cancellation rules are increasingly regulated—check local digital consumer law."
+    }
+  ],
+  "relatedProcess": ["complaint-system-guide"],
+  "relatedBlog": ["eu-consumer-tools-overview"],
+  "relatedCases": ["illustrative-contract-dispute"]
+}

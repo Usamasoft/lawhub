@@ -1,0 +1,21 @@
+{
+  "slug": "civil-lawsuit-basics",
+  "title": "How to Start a Civil Lawsuit (Overview)",
+  "description": "Numbered overview of starting civil claims: evaluation, documents, filing, and service—verify local rules.",
+  "status": "published",
+  "datePublished": "2026-03-10",
+  "dateModified": "2026-05-01",
+  "intro": "Civil lawsuits seek remedies between private parties. Starting incorrectly can waste money or miss deadlines. Treat this as orientation, not filing instructions for your court.",
+  "steps": [
+    { "title": "Define your claim", "description": "Identify legal theories roughly: contract breach, negligence, unlawful eviction, discrimination pathways, etc." },
+    { "title": "Check limitations periods", "description": "Many claims have strict filing windows from the event date or discovery of harm." },
+    { "title": "Attempt proportionate resolution", "description": "Demand letters or mediation may be required or strategically wise." },
+    { "title": "Draft pleadings", "description": "Complaints usually state facts, legal basis, and requested relief following court templates." },
+    { "title": "File and pay fees", "description": "E-filing portals and fee waiver rules depend on jurisdiction." },
+    { "title": "Serve the defendant", "description": "Follow personal service, agency service, or alternate methods allowed by rules." }
+  ],
+  "faqs": [
+    { "question": "Is small claims easier?", "answer": "Often yes for low amounts, but limits and non-monetary claims vary." }
+  ],
+  "relatedRights": ["tenant-rights", "consumer-rights"]
+}

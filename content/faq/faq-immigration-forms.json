@@ -1,0 +1,24 @@
+{
+  "slug": "faq-immigration-forms",
+  "title": "FAQ: Immigration Forms & Common Errors",
+  "description": "FAQs about immigration paperwork habits—never a substitute for official instructions or counsel.",
+  "status": "published",
+  "datePublished": "2026-04-12",
+  "dateModified": "2026-05-01",
+  "topicSummary": "Forms change. These answers emphasize process discipline rather than eligibility rules.",
+  "faqs": [
+    {
+      "question": "Should I guess on a form question?",
+      "answer": "Avoid guessing on material facts. Many systems punish inconsistencies severely."
+    },
+    {
+      "question": "What if I miss a deadline?",
+      "answer": "Some deadlines can be extended with lawful requests; others cannot. Treat dates as strict until counsel says otherwise."
+    },
+    {
+      "question": "Can I rely on this website for form numbers?",
+      "answer": "No. Always download the current form version from the official issuer."
+    }
+  ],
+  "relatedRights": ["immigration-rights"]
+}

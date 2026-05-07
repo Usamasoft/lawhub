@@ -1,0 +1,48 @@
+{
+  "slug": "arrest-rights",
+  "title": "Arrest Rights Explained (General) | What People Usually Ask",
+  "description": "Plain-language explainer on arrest situations: documentation ideas, common safeguards themes across countries, mistakes to avoid, and FAQs—not tailored advice.",
+  "status": "published",
+  "datePublished": "2026-02-01",
+  "dateModified": "2026-05-01",
+  "countries": ["united-states", "united-kingdom", "canada", "australia", "pakistan", "european-union"],
+  "whatAreYourRights": "Across many legal systems, arrests and police detention raise recurring themes: whether detention is lawful, whether a person can remain silent in some contexts, whether legal counsel can be contacted, whether searches require authority, and whether conditions of custody meet basic standards. The exact rules differ sharply by country, region, and facts. This page explains patterns so you know what questions to ask locally.",
+  "whatToDoSteps": [
+    "If you can do so safely, note officer identifiers, times, and locations.",
+    "Ask whether you are free to leave; if not, ask the basis in ordinary language.",
+    "Avoid physical resistance; document concerns later.",
+    "Request legal counsel when available under local rules.",
+    "If you need medical care or interpreters, request them clearly.",
+    "After release, write a timeline while memory is fresh."
+  ],
+  "commonMistakes": [
+    "Assuming a TV drama version of rights applies in your jurisdiction.",
+    "Talking extensively without understanding consequences locally.",
+    "Signing documents you cannot read or understand.",
+    "Destroying evidence or messages that may be legally relevant."
+  ],
+  "scenarios": [
+    {
+      "title": "Stopped on the street",
+      "story": "A person is asked questions after an incident nearby. They are unsure if they must answer. In many systems, the scope of required cooperation varies. The safe default is calm conduct and later consultation—this story is illustrative only."
+    },
+    {
+      "title": "Held at a station",
+      "story": "After an arrest, someone waits hours without clarity about charges or access to counsel. Many systems impose time-related rules, but remedies depend on local law. Documentation and counsel matter early—this story is illustrative only."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can I remain silent everywhere the same way?",
+      "answer": "No. Silence protections and consequences vary. Verify for your jurisdiction before relying on general internet summaries."
+    },
+    {
+      "question": "What if I cannot afford a lawyer?",
+      "answer": "Many places have legal aid or duty counsel programs with eligibility rules. Search official local resources."
+    }
+  ],
+  "relatedProcess": ["bail-process-overview", "police-report-basics"],
+  "relatedCases": ["illustrative-arrest-timeline"],
+  "relatedBlog": ["how-to-read-a-statute-safely"],
+  "relatedFaq": ["faq-evidence-basics"]
+}

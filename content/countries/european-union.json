@@ -1,0 +1,33 @@
+{
+  "slug": "european-union",
+  "title": "European Union Law Basics | Rights, Institutions & National Law",
+  "description": "Beginner-friendly introduction to how EU law interacts with national systems: charter themes, consumer tools, courts, and where to verify country-specific rules.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "European Union (member states)",
+  "heroTitle": "European Union legal hub",
+  "legalSystemOverview": "The EU is a union of member states. EU institutions adopt regulations, directives, and decisions that shape trade, competition, data protection, consumer standards, migration policy areas, and more. National governments implement EU obligations and enforce many rules locally. For most everyday problems, you still begin with national law—and then check whether EU standards add protections or procedures.",
+  "constitutionalRightsSummary": "The EU Charter of Fundamental Rights expresses values like dignity, equality, fair trial, privacy, and data protection alongside older human rights traditions in member states. Rights interact with national constitutions and courts. Interpretation is technical; treat this page as orientation.",
+  "criminalLawBasics": "Criminal law is primarily national, but EU cooperation affects cross-border investigations, extradition-style tools, and some harmonized definitions in limited fields. If you face criminal investigation, you need national counsel promptly.",
+  "civilLawBasics": "Private law is mostly national—contracts, property, family—but EU rules influence consumer disputes, air passenger claims, product safety themes, and digital markets topics. Small claims and online dispute ideas are common entry points for research.",
+  "policeArrestProcedures": "Policing is national. EU law may matter for data access or cross-border issues, but arrest rules, detention, and legal advice access follow local codes.",
+  "courtSystem": "National courts remain central. The Court of Justice of the EU interprets EU law and may receive references from national judges. Specialized national tribunals and EU-level bodies exist for competition and some trade matters.",
+  "emergencyLegalRights": "Emergencies can trigger national emergency powers and EU coordination in limited ways depending on event type. Prioritize safety, then verify travel, immigration status, and insurance questions with official sources.",
+  "sources": ["https://european-union.europa.eu/", "https://eur-lex.europa.eu/"],
+  "faqs": [
+    {
+      "question": "Which country’s law applies to my tenancy?",
+      "answer": "Usually the member state where the property sits, plus local rules. EU consumer law may add duties, but verification is national."
+    },
+    {
+      "question": "Does ‘EU rights’ replace national rights?",
+      "answer": "Often they interact. In many situations both apply, but enforcement paths differ. Use official guidance for your country."
+    }
+  ],
+  "relatedRights": ["consumer-rights", "immigration-rights", "employee-rights"],
+  "relatedProcess": ["complaint-system-guide"],
+  "relatedBlog": ["eu-consumer-tools-overview"],
+  "relatedFaq": ["faq-workplace-complaints"]
+}

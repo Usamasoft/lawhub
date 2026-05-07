@@ -1,0 +1,23 @@
+{
+  "slug": "how-court-cases-work",
+  "title": "How Court Cases Work (Big Picture, Step-by-Step)",
+  "description": "A simplified map of civil and criminal court journeys: pleadings, evidence, decisions, and appeals—general education only.",
+  "status": "published",
+  "datePublished": "2026-03-10",
+  "dateModified": "2026-05-01",
+  "intro": "Courts resolve disputes by applying law to facts. Processes differ widely, but many systems share a loose pattern: issues are defined, evidence is presented, a decision-maker rules, and appeals may follow within strict deadlines.",
+  "steps": [
+    { "title": "Identify the forum", "description": "Choose criminal versus civil routes, small claims versus higher courts, or specialized tribunals." },
+    { "title": "Start the case", "description": "File a complaint, application, or charge sheet depending on system. Pay fees if required." },
+    { "title": "Notify the other side", "description": "Service of process rules must be followed so the case is fair and valid." },
+    { "title": "Exchange evidence", "description": "Discovery or disclosure phases may require documents, witness lists, and expert reports." },
+    { "title": "Hearings or trial", "description": "Parties present arguments and evidence; judges or juries decide facts where applicable." },
+    { "title": "Judgment and remedies", "description": "Orders may include money damages, injunctions, sentences, or dismissals." },
+    { "title": "Appeals", "description": "Appellate courts review legal errors within limited timelines—not a retrial on a whim." }
+  ],
+  "faqs": [
+    { "question": "Do I need a lawyer?", "answer": "Often advisable for complex cases. Some systems allow self-representation with risk." }
+  ],
+  "relatedCases": ["illustrative-contract-dispute"],
+  "relatedBlog": ["how-to-read-a-statute-safely"]
+}

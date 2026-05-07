@@ -1,0 +1,33 @@
+{
+  "slug": "australia",
+  "title": "Australia Legal System Overview | States, Criminal & Civil Basics",
+  "description": "Plain-language introduction to Australia’s legal system: federal and state divisions, rights themes, policing, courts, and emergency notes.",
+  "status": "published",
+  "datePublished": "2026-01-15",
+  "dateModified": "2026-05-01",
+  "lastReviewed": "2026-05-01",
+  "displayName": "Australia",
+  "heroTitle": "Australia legal hub",
+  "legalSystemOverview": "Australia combines federal law and state/territory law. Federal Parliament has defined powers; states retain broad residual authority affecting much everyday life. Institutions include courts, regulators, and tribunals for consumer, workplace, and migration topics among others.",
+  "constitutionalRightsSummary": "Australia’s Constitution provides a limited express rights list compared to some countries, but common law, statutes, and international influences shape protections in practice. Human rights charters exist in some states and territories with varying effect.",
+  "criminalLawBasics": "States and territories handle much criminal law and procedure, while federal offenses exist for defined national matters. Processes include investigation, charge, bail, trial, and sentencing. Youth justice differs by place.",
+  "civilLawBasics": "Contract, property, negligence, and family issues are mainly state/territory matters, with federal dimensions in limited areas. Tribunals often resolve tenancy, discrimination, and some consumer issues efficiently when rules fit.",
+  "policeArrestProcedures": "Police powers differ by jurisdiction but commonly include investigation, arrest, search rules, and safeguards around interviews. Legal advice access is a frequent concern in serious allegations.",
+  "courtSystem": "Local and supreme courts, federal courts, and the High Court form a hierarchy. Many disputes never reach final appeals and settle earlier.",
+  "emergencyLegalRights": "Natural disasters and public threats can engage emergency frameworks. For safety, follow state emergency services. For later legal issues, verify insurance, tenancy, and employment impacts with local guidance.",
+  "sources": ["https://www.australia.gov.au/", "https://www.hcourt.gov.au/"],
+  "faqs": [
+    {
+      "question": "Are Australian states interchangeable legally?",
+      "answer": "No. Labels like ‘magistrates court’ exist in multiple places with different rules. Use your state or territory resources."
+    },
+    {
+      "question": "Where should I start for workplace issues?",
+      "answer": "Often the fair work system or state industrial laws depending on coverage—this is easy to get wrong without checking."
+    }
+  ],
+  "relatedRights": ["employee-rights", "tenant-rights", "student-rights"],
+  "relatedProcess": ["how-court-cases-work", "complaint-system-guide"],
+  "relatedBlog": ["how-to-read-a-statute-safely"],
+  "relatedFaq": ["faq-workplace-complaints"]
+}

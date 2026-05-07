@@ -1,0 +1,12 @@
+{
+  "slug": "eu-consumer-tools-overview",
+  "title": "EU Consumer Tools: Patterns, Not Promises",
+  "description": "Blog: how EU consumer themes often show up in practice—ODR ideas, unfair terms patterns, and national enforcement.",
+  "status": "published",
+  "datePublished": "2026-04-08",
+  "dateModified": "2026-05-01",
+  "excerpt": "EU consumer law is a layer on top of national systems. This article highlights recurring concepts and where to verify locally.",
+  "bodyMarkdown": "## Direct effect and national implementation\n\nSome EU rules are directly applicable; many require national laws. Your local consumer agency remains a key entry point.\n\n## Unfair commercial practices\n\nMisleading omissions and aggressive tactics are recurring themes in enforcement cases—but proof standards are technical.\n\n## Online dispute resolution\n\nPortals and processes exist for some cross-border disputes; availability still depends on merchant participation and claim type.\n\n## Practical documentation\n\nKeep checkout pages, pre-contract information, and warranty statements. They often decide disputes.\n\n_General information only; not legal advice._",
+  "relatedRights": ["consumer-rights"],
+  "relatedProcess": ["complaint-system-guide"]
+}

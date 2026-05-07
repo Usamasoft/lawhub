@@ -1,0 +1,22 @@
+{
+  "slug": "illustrative-tenant-deposit",
+  "title": "Case Explainer: Deposit Deductions at Move-Out (Illustrative)",
+  "description": "Story-style overview of landlord deposit disputes—illustrative teaching example, not a real court decision.",
+  "status": "published",
+  "datePublished": "2026-03-01",
+  "dateModified": "2026-05-01",
+  "isIllustrative": true,
+  "background": "A tenant moves out and expects a full deposit return. The landlord lists cleaning and minor wall damage charges. The tenant believes the charges are inflated and ordinary wear.",
+  "timelineSteps": [
+    "Move-out inspection disagreements over photos.",
+    "Deposit return deadline passes with partial payment.",
+    "Tenant sends a formal dispute letter referencing local rules.",
+    "A tribunal or small claims process schedules a hearing.",
+    "A decision addresses evidence and reasonableness."
+  ],
+  "courtDecision": "Illustrative only: tribunals often weigh inventories, photos, and habitability standards. Outcomes are fact-specific.",
+  "outcome": "The tenant recovers part of the deposit; landlord keeps documented repairs—illustrative.",
+  "lessonLearned": "Written move-in and move-out records prevent expensive ‘memory fights.’",
+  "relatedRights": ["tenant-rights"],
+  "relatedFaq": ["faq-tenant-notices"]
+}
