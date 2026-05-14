@@ -21,8 +21,8 @@ const config: Config = {
         border: "#CBD5E1",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        heading: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        sans: ["var(--font-ibm)", "system-ui", "sans-serif"],
+        heading: ["var(--font-source-serif)", "Georgia", "serif"],
       },
       boxShadow: {
         card: "0 4px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.06)",
