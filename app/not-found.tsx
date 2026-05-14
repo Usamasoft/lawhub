@@ -1,4 +1,12 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Page Not Found | Global Rights & Legal Knowledge Hub",
+  description:
+    "The page you are looking for could not be found. Browse country hubs, rights topics, or use the site search from the home page.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

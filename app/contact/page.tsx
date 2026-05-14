@@ -5,17 +5,17 @@ import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact Us",
   description:
-    "Contact information placeholder for Global Rights & Legal Knowledge Hub.",
+    "Contact the Global Rights & Legal Knowledge Hub for corrections, licensing, or general inquiries about our informational legal content.",
   path: "/contact",
 });
 
 export default function ContactPage() {
   const articleLd = articleJsonLd({
     path: "/contact",
-    title: "Contact",
-    description: "Contact the Global Rights & Legal Knowledge Hub maintainer.",
+    title: "Contact Us",
+    description: "Contact the Global Rights & Legal Knowledge Hub team.",
     datePublished: "2026-01-01",
     dateModified: "2026-05-01",
   });

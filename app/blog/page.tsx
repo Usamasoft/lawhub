@@ -2,16 +2,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
+import { articleJsonLd, itemListJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { LegalWarning } from "@/components/article/LegalWarning";
 import { Container } from "@/components/layout/Container";
+import { BLOG_KEYWORDS } from "@/lib/seo/keywords";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Legal Blog | Global Rights & Legal Knowledge Hub",
+  title: "Legal Blog | Rights, Process & Research Explainers",
   description:
-    "Articles connecting rights topics, processes, and practical reading strategies. General legal information only.",
+    "Plain-language articles on reading statutes safely, consumer tools, and cross-border remote work basics—informational legal literacy, not counsel.",
   path: "/blog",
+  keywords: BLOG_KEYWORDS,
 });
 
 export default function BlogIndexPage() {
@@ -19,16 +21,27 @@ export default function BlogIndexPage() {
   const today = new Date().toISOString().split("T")[0];
   const articleLd = articleJsonLd({
     path: "/blog",
-    title: "Legal Blog",
+    title: "Legal Blog — Rights, Process & Research Explainers",
     description:
-      "Supporting articles for the Global Rights & Legal Knowledge Hub.",
+      "Editorial articles supporting the Global Rights & Legal Knowledge Hub: methodology, tools, and careful reading of legal sources.",
     datePublished: "2026-04-01",
     dateModified: today,
   });
 
+  const listLd = itemListJsonLd(
+    "Legal blog articles",
+    posts.map((p, i) => ({
+      name: p.title,
+      url: `/blog/${p.slug}`,
+      description: p.excerpt,
+      position: i + 1,
+    })),
+  );
+
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={listLd} />
       <Container narrow className="py-12 md:py-16 lg:py-20">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Blog" }]} />
         <LegalWarning />

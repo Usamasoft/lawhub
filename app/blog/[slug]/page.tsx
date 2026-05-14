@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlogPosts, getBlogPost } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
+import { articleJsonLd, breadcrumbJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Prose } from "@/components/Prose";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -12,6 +12,7 @@ import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { LegalWarning } from "@/components/article/LegalWarning";
 import { estimateReadingMinutesFromText } from "@/lib/reading-time";
 import { slugifyHeading } from "@/lib/slugify";
+import { BLOG_KEYWORDS, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 
 export function generateStaticParams() {
   return getAllBlogPosts().map((p) => ({ slug: p.slug }));
@@ -28,6 +29,9 @@ export function generateMetadata({
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
+    keywords: mergeKeywords(BLOG_KEYWORDS, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
   });
 }
 
@@ -49,7 +53,14 @@ export default function BlogPostPage({
     description: post.description,
     datePublished: post.datePublished,
     dateModified: post.dateModified,
+    keywords: BLOG_KEYWORDS.slice(0, 15),
   });
+
+  const bcLd = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Blog", href: "/blog" },
+    { name: post.title.split("|")[0]?.trim() || "Article" },
+  ]);
 
   const tocItems = [
     { id: slugifyHeading("Article"), label: "Article" },
@@ -59,6 +70,7 @@ export default function BlogPostPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={bcLd} />
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">
           <Breadcrumbs

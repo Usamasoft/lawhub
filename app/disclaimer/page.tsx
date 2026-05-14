@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/Container";
 export const metadata: Metadata = buildPageMetadata({
   title: "Disclaimer",
   description:
-    "Global legal information disclaimer: general information only, not legal advice.",
+    "Disclaimer for the Global Rights & Legal Knowledge Hub. Content is for general information only and does not constitute legal advice.",
   path: "/disclaimer",
 });
 

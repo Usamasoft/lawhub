@@ -5,8 +5,10 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
   faqPageJsonLd,
+  breadcrumbJsonLd,
   JsonLdScript,
 } from "@/lib/seo/json-ld";
+import { FAQ_KEYWORDS, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -33,6 +35,9 @@ export function generateMetadata({
     title: f.title,
     description: f.description,
     path: `/faq/${f.slug}`,
+    keywords: mergeKeywords(FAQ_KEYWORDS, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: f.datePublished,
+    dateModified: f.dateModified,
   });
 }
 

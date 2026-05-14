@@ -5,19 +5,22 @@ import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
 import { Breadcrumbs } from "@/components/article/Breadcrumbs";
 import { LegalWarning } from "@/components/article/LegalWarning";
 import { Container } from "@/components/layout/Container";
+import { ABOUT_KEYWORDS } from "@/lib/seo/keywords";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About the platform",
+  title: "About the Global Rights & Legal Knowledge Hub",
   description:
-    "Mission, editorial approach, and limitations of the Global Rights & Legal Knowledge Hub.",
+    "Learn about the Global Rights & Legal Knowledge Hub — structured legal orientation across major jurisdictions, written for clarity rather than tailored advice.",
   path: "/about",
+  keywords: ABOUT_KEYWORDS,
 });
 
 export default function AboutPage() {
   const articleLd = articleJsonLd({
     path: "/about",
-    title: "About",
-    description: "About the Global Rights & Legal Knowledge Hub.",
+    title: "About the Global Rights & Legal Knowledge Hub",
+    description:
+      "About the Global Rights & Legal Knowledge Hub — free rights and process explainers with prominent disclaimers.",
     datePublished: "2026-01-01",
     dateModified: "2026-05-07",
   });

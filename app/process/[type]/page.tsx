@@ -5,8 +5,11 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
   faqPageJsonLd,
+  breadcrumbJsonLd,
+  howToJsonLd,
   JsonLdScript,
 } from "@/lib/seo/json-ld";
+import { PROCESS_KEYWORDS, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -33,6 +36,9 @@ export function generateMetadata({
     title: p.title,
     description: p.description,
     path: `/process/${p.slug}`,
+    keywords: mergeKeywords(PROCESS_KEYWORDS, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: p.datePublished,
+    dateModified: p.dateModified,
   });
 }
 
@@ -63,7 +69,20 @@ export default function ProcessPage({
     description: p.description,
     datePublished: p.datePublished,
     dateModified: p.dateModified,
+    keywords: PROCESS_KEYWORDS.slice(0, 15),
   });
+
+  const howTo = howToJsonLd({
+    name: p.title,
+    description: p.description,
+    steps: p.steps,
+  });
+
+  const bcLd = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Guides", href: "/process/how-court-cases-work" },
+    { name: p.title.split("|")[0]?.trim() || "Guide" },
+  ]);
 
   const faqLd =
     p.faqs.length > 0
@@ -78,6 +97,8 @@ export default function ProcessPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={howTo} />
+      <JsonLdScript data={bcLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">

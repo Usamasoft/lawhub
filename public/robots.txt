@@ -1,4 +1,10 @@
+# Global Rights & Legal Knowledge Hub - robots.txt
 User-agent: *
 Allow: /
+Disallow: /_next/
+Disallow: /api/
+Disallow: /*.json$
 
+# Sitemaps
 Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://your-domain.com/sitemap-all.xml

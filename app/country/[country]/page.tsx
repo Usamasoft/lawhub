@@ -4,6 +4,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
   faqPageJsonLd,
+  breadcrumbJsonLd,
   JsonLdScript,
 } from "@/lib/seo/json-ld";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -17,6 +18,7 @@ import { LegalWarning } from "@/components/article/LegalWarning";
 import { ArticleSection } from "@/components/article/ArticleSection";
 import { estimateReadingMinutesFromText } from "@/lib/reading-time";
 import { slugifyHeading } from "@/lib/slugify";
+import { getCountryKeywords, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 
 export function generateStaticParams() {
   return getAllCountries().map((c) => ({ country: c.slug }));
@@ -29,10 +31,14 @@ export function generateMetadata({
 }): Metadata {
   const c = getCountry(params.country);
   if (!c) return {};
+  const countryKw = getCountryKeywords(c.displayName);
   return buildPageMetadata({
     title: c.title,
     description: c.description,
     path: `/country/${c.slug}`,
+    keywords: mergeKeywords(countryKw, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: c.datePublished,
+    dateModified: c.dateModified,
   });
 }
 
@@ -78,13 +84,22 @@ export default function CountryPage({
     { id: slugifyHeading("FAQ"), label: "FAQ" },
   ];
 
+  const countryKw = getCountryKeywords(c.displayName);
+
   const articleLd = articleJsonLd({
     path: `/country/${c.slug}`,
     title: c.title,
     description: c.description,
     datePublished: c.datePublished,
     dateModified: c.dateModified,
+    keywords: countryKw.slice(0, 20),
   });
+
+  const bcLd = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Countries", href: "/#country-grid" },
+    { name: c.displayName },
+  ]);
 
   const faqLd =
     c.faqs.length > 0
@@ -99,6 +114,7 @@ export default function CountryPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={bcLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome
         tocItems={tocItems}

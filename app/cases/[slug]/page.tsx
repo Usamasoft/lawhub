@@ -5,8 +5,10 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
   faqPageJsonLd,
+  breadcrumbJsonLd,
   JsonLdScript,
 } from "@/lib/seo/json-ld";
+import { CASES_KEYWORDS, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -33,6 +35,9 @@ export function generateMetadata({
     title: item.title,
     description: item.description,
     path: `/cases/${item.slug}`,
+    keywords: mergeKeywords(CASES_KEYWORDS, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: item.datePublished,
+    dateModified: item.dateModified,
   });
 }
 
@@ -71,7 +76,14 @@ export default function CasePage({ params }: { params: { slug: string } }) {
     description: c.description,
     datePublished: c.datePublished,
     dateModified: c.dateModified,
+    keywords: CASES_KEYWORDS.slice(0, 15),
   });
+
+  const bcLd = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Cases", href: "/cases/illustrative-arrest-timeline" },
+    { name: c.title.split("|")[0]?.trim() || "Case" },
+  ]);
 
   const faqLd =
     c.faqs?.length
@@ -86,6 +98,7 @@ export default function CasePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={bcLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">

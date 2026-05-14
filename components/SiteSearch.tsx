@@ -71,6 +71,15 @@ export function SiteSearch({ docs, variant = "default" }: Props) {
   }, [docs, fuse, q]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) {
+      setQ(fromUrl);
+      setOpen(true);
+    }
+  }, []);
+
+  useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
         setOpen(false);

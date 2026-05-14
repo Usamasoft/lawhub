@@ -13,18 +13,21 @@ import {
   getAllBlogPosts,
 } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { JsonLdScript, articleJsonLd } from "@/lib/seo/json-ld";
+import { JsonLdScript, articleJsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo/json-ld";
 import { HeroArt } from "@/components/home/HeroArt";
 import { PremiumCountryCard } from "@/components/home/PremiumCountryCard";
 import { HOME_COUNTRY_TILES, mergeCountryTiles } from "@/lib/home-country-grid";
 import { Container } from "@/components/layout/Container";
+import { HOMEPAGE_KEYWORDS } from "@/lib/seo/keywords";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Global Rights & Legal Knowledge Hub | Country Guides, Rights & Legal Processes",
+    "Global Rights & Legal Knowledge Hub — Country Guides, Rights & Process",
   description:
-    "Learn legal systems in plain language for Pakistan, the USA, the UK, the EU, Canada, and Australia—rights explainers, process guides, and case-style stories. General information only.",
+    "Country legal hubs, know-your-rights topics, court and police process guides, illustrative case timelines, and FAQs—informational orientation, not legal advice. Updated 2026.",
   path: "/",
+  keywords: HOMEPAGE_KEYWORDS,
+  ogType: "website",
 });
 
 function loadSearchDocs(): SearchDoc[] {
@@ -81,11 +84,13 @@ export default function HomePage() {
   const today = new Date().toISOString().split("T")[0];
   const articleLd = articleJsonLd({
     path: "/",
-    title: "Global Rights & Legal Knowledge Hub",
+    title:
+      "Global Rights & Legal Knowledge Hub — Country Guides, Rights & Process",
     description:
-      "Beginner-friendly legal information organized by country, rights topic, legal process, and blog articles.",
+      "Independent legal orientation across major jurisdictions: rights, processes, cases, and FAQs. Always verify with official sources and qualified counsel.",
     datePublished: "2026-01-01",
     dateModified: today,
+    keywords: HOMEPAGE_KEYWORDS.slice(0, 20),
   });
 
   return (

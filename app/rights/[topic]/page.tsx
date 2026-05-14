@@ -6,8 +6,10 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
   faqPageJsonLd,
+  breadcrumbJsonLd,
   JsonLdScript,
 } from "@/lib/seo/json-ld";
+import { RIGHTS_KEYWORDS, HOMEPAGE_KEYWORDS, mergeKeywords } from "@/lib/seo/keywords";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -34,6 +36,9 @@ export function generateMetadata({
     title: r.title,
     description: r.description,
     path: `/rights/${r.slug}`,
+    keywords: mergeKeywords(RIGHTS_KEYWORDS, HOMEPAGE_KEYWORDS.slice(0, 20)),
+    datePublished: r.datePublished,
+    dateModified: r.dateModified,
   });
 }
 
@@ -72,7 +77,14 @@ export default function RightsPage({
     description: r.description,
     datePublished: r.datePublished,
     dateModified: r.dateModified,
+    keywords: RIGHTS_KEYWORDS.slice(0, 15),
   });
+
+  const bcLd = breadcrumbJsonLd([
+    { name: "Home", href: "/" },
+    { name: "Rights", href: "/#rights" },
+    { name: r.title.split("|")[0]?.trim() || r.title },
+  ]);
 
   const faqLd =
     r.faqs.length > 0
@@ -87,6 +99,7 @@ export default function RightsPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={bcLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome
         tocItems={tocItems}

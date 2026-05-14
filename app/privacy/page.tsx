@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/Container";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How Global Rights & Legal Knowledge Hub handles privacy for a static informational website.",
+    "Privacy policy for the Global Rights & Legal Knowledge Hub. Learn how we handle analytics, ads, and basic contact data on this informational site.",
   path: "/privacy",
 });
 
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     path: "/privacy",
     title: "Privacy Policy",
     description:
-      "Privacy information for Global Rights & Legal Knowledge Hub.",
+      "Privacy information for the Global Rights & Legal Knowledge Hub.",
     datePublished: "2026-01-01",
     dateModified: "2026-05-01",
   });

@@ -133,10 +133,16 @@ fs.writeFileSync(
   "utf8",
 );
 
-const robots = `User-agent: *
+const robots = `# Global Rights & Legal Knowledge Hub - robots.txt
+User-agent: *
 Allow: /
+Disallow: /_next/
+Disallow: /api/
+Disallow: /*.json$
 
+# Sitemaps
 Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${baseUrl}/sitemap-all.xml
 `;
 fs.writeFileSync(path.join(publicDir, "robots.txt"), robots, "utf8");
 
