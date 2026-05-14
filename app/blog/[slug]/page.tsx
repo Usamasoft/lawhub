@@ -2,7 +2,18 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllBlogPosts, getBlogPost } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { articleJsonLd, JsonLdScript } from "@/lib/seo/json-ld";
+import {
+  articleJsonLd,
+  breadcrumbJsonLd,
+  JsonLdScript,
+  webPageJsonLd,
+} from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { Prose } from "@/components/Prose";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -24,10 +35,16 @@ export function generateMetadata({
 }): Metadata {
   const post = getBlogPost(params.slug);
   if (!post) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "blog-post",
+    title: post.title,
+    slug: post.slug,
+  });
   return buildPageMetadata({
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
+    keywords,
   });
 }
 
@@ -39,26 +56,60 @@ export default function BlogPostPage({
   const post = getBlogPost(params.slug);
   if (!post) notFound();
 
+  const path = `/blog/${post.slug}`;
+  const keywords = buildOneHundredKeywords({
+    kind: "blog-post",
+    title: post.title,
+    slug: post.slug,
+  });
+
   const minutes = estimateReadingMinutesFromText(
     post.bodyMarkdown + post.excerpt + post.description,
   );
 
   const articleLd = articleJsonLd({
-    path: `/blog/${post.slug}`,
+    path,
     title: post.title,
     description: post.description,
     datePublished: post.datePublished,
     dateModified: post.dateModified,
+    keywords,
+  });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: post.heroTitle || post.title,
+    description: post.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Blog", path: "/blog" },
+    { name: post.title.split("|")[0]?.trim() || "Article", path },
+  ]);
+
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: post.heroTitle || post.title,
+    slug: post.slug,
+    category: "blog-post",
+    path,
   });
 
   const tocItems = [
     { id: slugifyHeading("Article"), label: "Article" },
     { id: slugifyHeading("Related"), label: "Related" },
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">
           <Breadcrumbs
@@ -88,6 +139,7 @@ export default function BlogPostPage({
             <Prose markdown={post.bodyMarkdown} className="prose-lg" />
           </div>
           <AdSlot />
+          <SeoLongFormSection markdown={longformMd} />
           <div id={slugifyHeading("Related")} className="scroll-mt-32">
             <RelatedLinks
               items={resolveRelatedLinks(post)}

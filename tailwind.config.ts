@@ -10,11 +10,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#1E3A8A",
-        accent: "#22C55E",
-        surface: "#F8FAFC",
-        ink: "#111827",
-        border: "#E5E7EB",
+        primary: "#0C2744",
+        "primary-soft": "#153A5C",
+        accent: "#0F766E",
+        "accent-warm": "#B45309",
+        surface: "#F4F7FB",
+        elevated: "#FFFFFF",
+        ink: "#0F172A",
+        muted: "#475569",
+        border: "#CBD5E1",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

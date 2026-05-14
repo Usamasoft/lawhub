@@ -3,11 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #1e3a8a;
-  --color-accent: #22c55e;
-  --color-surface: #f8fafc;
-  --color-ink: #111827;
-  --color-border: #e5e7eb;
+  --color-primary: #0c2744;
+  --color-primary-soft: #153a5c;
+  --color-accent: #0f766e;
+  --color-accent-warm: #b45309;
+  --color-surface: #f4f7fb;
+  --color-surface-elevated: #ffffff;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-border: #cbd5e1;
   --reading-progress: 0%;
 }
 
@@ -25,6 +29,16 @@ html {
 body {
   @apply bg-surface text-ink antialiased text-base leading-relaxed md:text-lg;
   overflow-x: clip;
+  background-image: radial-gradient(
+      1200px 480px at 10% -10%,
+      rgba(12, 39, 68, 0.06),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 400px at 100% 0%,
+      rgba(15, 118, 110, 0.05),
+      transparent 50%
+    );
 }
 
 ::selection {

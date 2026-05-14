@@ -5,9 +5,17 @@ import { getAllRights, getRights } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
   faqPageJsonLd,
   JsonLdScript,
+  webPageJsonLd,
 } from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -30,10 +38,17 @@ export function generateMetadata({
 }): Metadata {
   const r = getRights(params.topic);
   if (!r) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "rights",
+    title: r.title,
+    slug: r.slug,
+    countries: r.countries,
+  });
   return buildPageMetadata({
     title: r.title,
     description: r.description,
     path: `/rights/${r.slug}`,
+    keywords,
   });
 }
 
@@ -52,6 +67,14 @@ export default function RightsPage({
   const r = getRights(params.topic);
   if (!r) notFound();
 
+  const path = `/rights/${r.slug}`;
+  const keywords = buildOneHundredKeywords({
+    kind: "rights",
+    title: r.title,
+    slug: r.slug,
+    countries: r.countries,
+  });
+
   const blob = [
     r.whatAreYourRights,
     ...r.whatToDoSteps,
@@ -64,14 +87,39 @@ export default function RightsPage({
   const tocItems = [
     ...RIGHTS_SECTIONS.map((t) => ({ id: slugifyHeading(t), label: t })),
     { id: slugifyHeading("FAQ"), label: "FAQ" },
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
   const articleLd = articleJsonLd({
-    path: `/rights/${r.slug}`,
+    path,
     title: r.title,
     description: r.description,
     datePublished: r.datePublished,
     dateModified: r.dateModified,
+    keywords,
+  });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: r.heroTitle || r.title,
+    description: r.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Rights", path: "/#rights" },
+    { name: r.title.split("|")[0]?.trim() || r.title, path },
+  ]);
+
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: r.heroTitle || r.title,
+    slug: r.slug,
+    category: "rights",
+    path,
   });
 
   const faqLd =
@@ -87,6 +135,8 @@ export default function RightsPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome
         tocItems={tocItems}
@@ -187,6 +237,8 @@ export default function RightsPage({
               <FAQAccordion faqs={r.faqs} />
             </div>
           </section>
+
+          <SeoLongFormSection markdown={longformMd} />
 
           <RelatedLinks items={resolveRelatedLinks(r)} />
         </article>

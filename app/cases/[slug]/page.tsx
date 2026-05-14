@@ -4,9 +4,17 @@ import { getAllCases, getCase } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
   faqPageJsonLd,
   JsonLdScript,
+  webPageJsonLd,
 } from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -29,10 +37,16 @@ export function generateMetadata({
 }): Metadata {
   const item = getCase(params.slug);
   if (!item) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "cases",
+    title: item.title,
+    slug: item.slug,
+  });
   return buildPageMetadata({
     title: item.title,
     description: item.description,
     path: `/cases/${item.slug}`,
+    keywords,
   });
 }
 
@@ -47,6 +61,13 @@ const CASE_SECTIONS = [
 export default function CasePage({ params }: { params: { slug: string } }) {
   const c = getCase(params.slug);
   if (!c) notFound();
+
+  const path = `/cases/${c.slug}`;
+  const keywords = buildOneHundredKeywords({
+    kind: "cases",
+    title: c.title,
+    slug: c.slug,
+  });
 
   const blob = [
     c.background,
@@ -63,14 +84,39 @@ export default function CasePage({ params }: { params: { slug: string } }) {
     ...(c.faqs?.length
       ? [{ id: slugifyHeading("FAQ"), label: "FAQ" }]
       : []),
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
   const articleLd = articleJsonLd({
-    path: `/cases/${c.slug}`,
+    path,
     title: c.title,
     description: c.description,
     datePublished: c.datePublished,
     dateModified: c.dateModified,
+    keywords,
+  });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: c.heroTitle || c.title,
+    description: c.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Cases", path: "/cases/illustrative-arrest-timeline" },
+    { name: c.title.split("|")[0]?.trim() || "Case", path },
+  ]);
+
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: c.heroTitle || c.title,
+    slug: c.slug,
+    category: "cases",
+    path,
   });
 
   const faqLd =
@@ -86,6 +132,8 @@ export default function CasePage({ params }: { params: { slug: string } }) {
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">
@@ -141,6 +189,8 @@ export default function CasePage({ params }: { params: { slug: string } }) {
               </div>
             </section>
           ) : null}
+
+          <SeoLongFormSection markdown={longformMd} />
 
           <RelatedLinks items={resolveRelatedLinks(c)} />
         </article>

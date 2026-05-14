@@ -4,9 +4,17 @@ import { getAllFaqPages, getFaqPage } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
   faqPageJsonLd,
   JsonLdScript,
+  webPageJsonLd,
 } from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -29,16 +37,29 @@ export function generateMetadata({
 }): Metadata {
   const f = getFaqPage(params.slug);
   if (!f) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "faq",
+    title: f.title,
+    slug: f.slug,
+  });
   return buildPageMetadata({
     title: f.title,
     description: f.description,
     path: `/faq/${f.slug}`,
+    keywords,
   });
 }
 
 export default function FaqPage({ params }: { params: { slug: string } }) {
   const f = getFaqPage(params.slug);
   if (!f) notFound();
+
+  const path = `/faq/${f.slug}`;
+  const keywords = buildOneHundredKeywords({
+    kind: "faq",
+    title: f.title,
+    slug: f.slug,
+  });
 
   const blob = [
     f.topicSummary,
@@ -50,14 +71,39 @@ export default function FaqPage({ params }: { params: { slug: string } }) {
   const tocItems = [
     { id: slugifyHeading("Overview"), label: "Overview" },
     { id: slugifyHeading("FAQ"), label: "Questions" },
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
   const articleLd = articleJsonLd({
-    path: `/faq/${f.slug}`,
+    path,
     title: f.title,
     description: f.description,
     datePublished: f.datePublished,
     dateModified: f.dateModified,
+    keywords,
+  });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: f.heroTitle || f.title,
+    description: f.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "FAQ topics", path: "/faq/faq-evidence-basics" },
+    { name: f.title.split("|")[0]?.trim() || "FAQ", path },
+  ]);
+
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: f.heroTitle || f.title,
+    slug: f.slug,
+    category: "faq",
+    path,
   });
 
   const faqLd = faqPageJsonLd({
@@ -70,6 +116,8 @@ export default function FaqPage({ params }: { params: { slug: string } }) {
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
       <JsonLdScript data={faqLd} />
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">
@@ -104,6 +152,7 @@ export default function FaqPage({ params }: { params: { slug: string } }) {
               <FAQAccordion faqs={f.faqs} />
             </div>
           </section>
+          <SeoLongFormSection markdown={longformMd} />
           <RelatedLinks items={resolveRelatedLinks(f)} />
         </article>
       </ArticleChrome>

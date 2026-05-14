@@ -4,9 +4,18 @@ import { getAllProcesses, getProcess } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
   faqPageJsonLd,
+  howToJsonLd,
   JsonLdScript,
+  webPageJsonLd,
 } from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { resolveRelatedLinks } from "@/lib/related";
@@ -29,10 +38,16 @@ export function generateMetadata({
 }): Metadata {
   const p = getProcess(params.type);
   if (!p) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "process",
+    title: p.title,
+    slug: p.slug,
+  });
   return buildPageMetadata({
     title: p.title,
     description: p.description,
     path: `/process/${p.slug}`,
+    keywords,
   });
 }
 
@@ -43,6 +58,13 @@ export default function ProcessPage({
 }) {
   const p = getProcess(params.type);
   if (!p) notFound();
+
+  const path = `/process/${p.slug}`;
+  const keywords = buildOneHundredKeywords({
+    kind: "process",
+    title: p.title,
+    slug: p.slug,
+  });
 
   const blob = [
     p.intro,
@@ -55,14 +77,48 @@ export default function ProcessPage({
     { id: slugifyHeading("Overview"), label: "Overview" },
     { id: slugifyHeading("Numbered steps"), label: "Numbered steps" },
     { id: slugifyHeading("FAQ"), label: "FAQ" },
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
   const articleLd = articleJsonLd({
-    path: `/process/${p.slug}`,
+    path,
     title: p.title,
     description: p.description,
     datePublished: p.datePublished,
     dateModified: p.dateModified,
+    keywords,
+  });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: p.heroTitle || p.title,
+    description: p.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Processes", path: "/process/how-court-cases-work" },
+    { name: p.title.split("|")[0]?.trim() || "Guide", path },
+  ]);
+
+  const howLd = howToJsonLd({
+    name: p.heroTitle || p.title,
+    description: p.description,
+    steps: p.steps.map((s) => ({
+      title: s.title,
+      description: s.description,
+    })),
+  });
+
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: p.heroTitle || p.title,
+    slug: p.slug,
+    category: "process",
+    path,
   });
 
   const faqLd =
@@ -78,6 +134,9 @@ export default function ProcessPage({
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
+      <JsonLdScript data={howLd} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome tocItems={tocItems}>
         <article className="pb-8">
@@ -103,9 +162,14 @@ export default function ProcessPage({
 
           <AdSlot />
 
-          <ArticleSection title="Overview">{p.intro}</ArticleSection>
+          <ArticleSection id={slugifyHeading("Overview")} title="Overview">
+            {p.intro}
+          </ArticleSection>
 
-          <ArticleSection title="Numbered steps">
+          <ArticleSection
+            id={slugifyHeading("Numbered steps")}
+            title="Numbered steps"
+          >
             <ol className="list-decimal space-y-5 pl-5 marker:font-semibold marker:text-primary">
               {p.steps.map((s, i) => (
                 <li key={i}>
@@ -128,6 +192,8 @@ export default function ProcessPage({
               <FAQAccordion faqs={p.faqs} />
             </div>
           </section>
+
+          <SeoLongFormSection markdown={longformMd} />
 
           <RelatedLinks items={resolveRelatedLinks(p)} />
         </article>

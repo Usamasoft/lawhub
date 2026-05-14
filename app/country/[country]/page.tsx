@@ -3,8 +3,10 @@ import { getAllCountries, getCountry } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   articleJsonLd,
+  breadcrumbJsonLd,
   faqPageJsonLd,
   JsonLdScript,
+  webPageJsonLd,
 } from "@/lib/seo/json-ld";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -17,6 +19,12 @@ import { LegalWarning } from "@/components/article/LegalWarning";
 import { ArticleSection } from "@/components/article/ArticleSection";
 import { estimateReadingMinutesFromText } from "@/lib/reading-time";
 import { slugifyHeading } from "@/lib/slugify";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+  EXTENDED_REFERENCE_ID,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 
 export function generateStaticParams() {
   return getAllCountries().map((c) => ({ country: c.slug }));
@@ -29,10 +37,17 @@ export function generateMetadata({
 }): Metadata {
   const c = getCountry(params.country);
   if (!c) return {};
+  const keywords = buildOneHundredKeywords({
+    kind: "country",
+    title: c.title,
+    slug: c.slug,
+    displayName: c.displayName,
+  });
   return buildPageMetadata({
     title: c.title,
     description: c.description,
     path: `/country/${c.slug}`,
+    keywords,
   });
 }
 
@@ -53,6 +68,13 @@ export default function CountryPage({
 }) {
   const c = getCountry(params.country);
   if (!c) notFound();
+
+  const keywords = buildOneHundredKeywords({
+    kind: "country",
+    title: c.title,
+    slug: c.slug,
+    displayName: c.displayName,
+  });
 
   const bodyBlob = [
     c.legalSystemOverview,
@@ -76,15 +98,35 @@ export default function CountryPage({
       ? [{ id: slugifyHeading("Official sources"), label: "Official sources" }]
       : []),
     { id: slugifyHeading("FAQ"), label: "FAQ" },
+    {
+      id: EXTENDED_REFERENCE_ID,
+      label: "Extended reference (deep read)",
+    },
   ];
 
+  const path = `/country/${c.slug}`;
+
   const articleLd = articleJsonLd({
-    path: `/country/${c.slug}`,
+    path,
     title: c.title,
     description: c.description,
     datePublished: c.datePublished,
     dateModified: c.dateModified,
+    keywords,
   });
+
+  const webLd = webPageJsonLd({
+    path,
+    name: c.heroTitle || c.title,
+    description: c.description,
+    keywords,
+  });
+
+  const crumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Countries", path: "/#country-grid" },
+    { name: c.displayName, path },
+  ]);
 
   const faqLd =
     c.faqs.length > 0
@@ -96,9 +138,18 @@ export default function CountryPage({
         })
       : null;
 
+  const longformMd = buildSeoLongformMarkdown({
+    pageTitle: c.heroTitle || c.title,
+    slug: c.slug,
+    category: "country",
+    path,
+  });
+
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
       {faqLd ? <JsonLdScript data={faqLd} /> : null}
       <ArticleChrome
         tocItems={tocItems}
@@ -186,6 +237,8 @@ export default function CountryPage({
               <FAQAccordion faqs={c.faqs} />
             </div>
           </section>
+
+          <SeoLongFormSection markdown={longformMd} />
 
           <RelatedLinks items={resolveRelatedLinks(c)} />
         </article>

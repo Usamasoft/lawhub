@@ -13,18 +13,38 @@ import {
   getAllBlogPosts,
 } from "@/lib/content/loaders";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { JsonLdScript, articleJsonLd } from "@/lib/seo/json-ld";
+import {
+  JsonLdScript,
+  articleJsonLd,
+  breadcrumbJsonLd,
+  webPageJsonLd,
+} from "@/lib/seo/json-ld";
+import { buildOneHundredKeywords } from "@/lib/seo/hundred-keywords";
+import {
+  buildSeoLongformMarkdown,
+} from "@/lib/seo/seo-longform-markdown";
+import { SeoLongFormSection } from "@/components/seo/SeoLongFormSection";
 import { HeroArt } from "@/components/home/HeroArt";
 import { PremiumCountryCard } from "@/components/home/PremiumCountryCard";
 import { HOME_COUNTRY_TILES, mergeCountryTiles } from "@/lib/home-country-grid";
 import { Container } from "@/components/layout/Container";
 
+const HOME_TITLE =
+  "Global Rights & Legal Knowledge Hub | Country Guides, Rights & Legal Processes";
+
+const HOME_KEYWORDS = buildOneHundredKeywords({
+  kind: "home",
+  title: "Global Rights & Legal Knowledge Hub",
+  slug: "home",
+});
+
 export const metadata: Metadata = buildPageMetadata({
-  title:
-    "Global Rights & Legal Knowledge Hub | Country Guides, Rights & Legal Processes",
+  title: HOME_TITLE,
   description:
     "Learn legal systems in plain language for Pakistan, the USA, the UK, the EU, Canada, and Australia—rights explainers, process guides, and case-style stories. General information only.",
   path: "/",
+  keywords: HOME_KEYWORDS,
+  ogType: "website",
 });
 
 function loadSearchDocs(): SearchDoc[] {
@@ -86,14 +106,34 @@ export default function HomePage() {
       "Beginner-friendly legal information organized by country, rights topic, legal process, and blog articles.",
     datePublished: "2026-01-01",
     dateModified: today,
+    keywords: HOME_KEYWORDS,
+  });
+
+  const webLd = webPageJsonLd({
+    path: "/",
+    name: HOME_TITLE,
+    description:
+      "Country hubs, rights explainers, legal processes, FAQs, and blog articles for structured legal orientation.",
+    keywords: HOME_KEYWORDS,
+  });
+
+  const crumbs = breadcrumbJsonLd([{ name: "Home", path: "/" }]);
+
+  const homeLongform = buildSeoLongformMarkdown({
+    pageTitle: "Global Rights & Legal Knowledge Hub",
+    slug: "home",
+    category: "home",
+    path: "/",
   });
 
   return (
     <>
       <JsonLdScript data={articleLd} />
+      <JsonLdScript data={webLd} />
+      <JsonLdScript data={crumbs} />
 
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-white via-surface to-surface">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(30,58,138,0.12),transparent)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(12,39,68,0.14),transparent)]" />
         <Container className="relative grid gap-10 py-14 md:gap-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-14 xl:gap-16 xl:py-20">
           <div className="max-w-xl animate-fadeUp lg:max-w-none">
             <p className="inline-flex items-center rounded-full border border-primary/15 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
@@ -293,6 +333,8 @@ export default function HomePage() {
             <Prose markdown={intro} className="prose-lg" />
           </div>
         </section>
+
+        <SeoLongFormSection markdown={homeLongform} />
 
         <section>
           <h2 className="font-heading text-2xl font-bold text-ink md:text-3xl">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { DisclaimerBanner } from "@/components/Disclaimer";
@@ -6,6 +6,11 @@ import { MainNav } from "@/components/nav/MainNav";
 import { Footer } from "@/components/Footer";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import { getSiteUrl } from "@/lib/site";
+import {
+  JsonLdScript,
+  organizationJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo/json-ld";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -21,6 +26,12 @@ const poppins = Poppins({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0c2744",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -34,6 +45,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
@@ -42,12 +56,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="en-US" className={`${inter.variable} ${poppins.variable}`}>
       <body className="font-sans min-h-dvh flex flex-col">
+        <JsonLdScript data={websiteJsonLd()} />
+        <JsonLdScript data={organizationJsonLd()} />
         <AdSenseLoader />
         <DisclaimerBanner />
         <MainNav />
-        <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>
+        <main id="main-content" className="min-w-0 flex-1 overflow-x-clip">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>
